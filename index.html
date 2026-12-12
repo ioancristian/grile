@@ -2,278 +2,630 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f6feb">
-<title>Grile – Biologie celulară și moleculară (pag. 1–207)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grile – Mușchii membrului inferior (origini, inserții, acțiune, inervație)</title>
 <style>
-:root{
-  --bg:#f5f7fb;--card:#fff;--text:#1b1f24;--muted:#5b6470;--border:#d8dee6;
-  --accent:#1f6feb;--ok:#1a7f37;--okbg:#e6f6ea;--bad:#cf222e;--badbg:#fdeaea;
-  --quote:#fff8e6;--quoteb:#e3b341;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9aa4b0;--border:#30363d;
-    --accent:#4493f8;--ok:#3fb950;--okbg:#12261a;--bad:#f85149;--badbg:#2d1215;
-    --quote:#272115;--quoteb:#bb8009;
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --border: #d1d9e0;
+    --accent: #0969da; --ok: #1a7f37; --ok-bg: #dafbe1; --bad: #cf222e; --bad-bg: #ffebe9;
+    --chip: #eef1f4;
   }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:17px}
-header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 12px 8px;padding-top:max(10px,env(safe-area-inset-top))}
-h1{font-size:1.05rem;margin:0 0 8px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 12px;font-size:.88rem;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:.88rem;color:var(--muted)}
-.bar select,.bar button{font-size:.85rem;padding:6px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
-.score{font-weight:600;color:var(--text)}
-.progress{height:5px;background:var(--border);border-radius:9px;overflow:hidden;margin-top:6px}
-.progress>div{height:100%;background:var(--accent);width:0;transition:width .25s}
-main{max-width:760px;margin:0 auto;padding:12px 10px 80px}
-.chtitle{font-size:.95rem;color:var(--muted);margin:6px 4px 10px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
-.qhead{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:6px}
-.qtext{font-weight:600;margin-bottom:10px}
-.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:11px;padding:12px;margin:7px 0;font-size:1rem;cursor:pointer;line-height:1.35;font-family:inherit}
-.opt .l{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
-.opt:active{transform:scale(.99)}
-.opt.correct{border-color:var(--ok);background:var(--okbg)}
-.opt.correct .l{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:#fff}
-.opt.dim{opacity:.55}
-.opt[disabled]{cursor:default}
-.fb{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
-.verdict{font-weight:700;margin-bottom:6px}
-.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
-.exp{margin:0 0 10px}
-.quote{background:var(--quote);border-left:4px solid var(--quoteb);border-radius:8px;padding:10px 12px;font-size:.93rem}
-.quote .src{font-weight:700;font-size:.82rem;margin-bottom:4px}
-.quote .qt{font-style:italic}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
-.summary{text-align:center;font-weight:600;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
-footer{text-align:center;color:var(--muted);font-size:.78rem;padding:10px 10px 30px}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9198a1; --border: #30363d;
+      --accent: #4493f8; --ok: #3fb950; --ok-bg: #12261e; --bad: #f85149; --bad-bg: #2d1214;
+      --chip: #21262d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { padding: 24px 16px 8px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0; font-size: .95rem; }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .bar-inner { max-width: 900px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .stats { display: flex; gap: 14px; font-weight: 600; flex-wrap: wrap; }
+  .stats .ok { color: var(--ok); } .stats .bad { color: var(--bad); }
+  .progress { flex-basis: 100%; height: 6px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button.tool { font: inherit; font-size: .9rem; padding: 5px 10px; border-radius: 6px;
+         border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+  button.tool:hover { border-color: var(--accent); }
+  label.chk { font-size: .9rem; display: flex; gap: 4px; align-items: center; cursor: pointer; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .q { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .q-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .num { font-weight: 700; color: var(--accent); margin-right: 4px; }
+  .chip { font-size: .75rem; background: var(--chip); color: var(--muted); padding: 2px 8px; border-radius: 999px; }
+  .q-text { font-weight: 600; margin: 0 0 10px; }
+  .opts { display: grid; gap: 6px; }
+  .opt { text-align: left; font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+         background: transparent; color: var(--text); cursor: pointer; display: flex; gap: 10px; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt .l { font-weight: 700; min-width: 1.2em; }
+  .opt.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+  .expl { display: none; margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--accent);
+          background: var(--chip); border-radius: 4px; font-size: .92rem; }
+  .q.answered .expl { display: block; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  footer { max-width: 900px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: .85rem; }
+  @media print {
+    .bar, footer { display: none; }
+    .q { break-inside: avoid; }
+    .expl { display: block !important; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>🧬 Grile Biologie celulară și moleculară <span style="font-weight:400;color:var(--muted)">(pag. 1–207)</span></h1>
-  <div class="chips" id="chips"></div>
-  <div class="bar">
-    <span class="score" id="score"></span>
-    <select id="filter" aria-label="Filtru">
-      <option value="all">Toate</option>
-      <option value="un">Nerezolvate</option>
-      <option value="wrong">Greșite</option>
-    </select>
-    <button id="shuffle" title="Amestecă întrebările și variantele">🔀 Amestecă</button>
-    <button id="order" title="Ordinea din curs">↕️ Ordine curs</button>
-    <button id="reset" title="Șterge răspunsurile din selecția curentă">↺ Reset</button>
-  </div>
-  <div class="progress"><div id="pbar"></div></div>
+  <h1>Grile – Mușchii membrului inferior</h1>
+  <p class="sub">100 de întrebări cu răspuns unic (5 variante) despre origini, inserții, acțiune și inervație · după Papilian, <i>Anatomia omului</i>, vol. I</p>
 </header>
-<main>
-  <div class="chtitle" id="chtitle"></div>
-  <div id="list"></div>
-</main>
-<footer>Grile cu alegere unică, întocmite după „Suport curs Biologie celulară și moleculară 2026” (Șef lucr. Dr. Neamțu Monica). Numărul paginii = numărul slide-ului din PDF.</footer>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="stats">
+      <span id="sAnswered">0/100 rezolvate</span>
+      <span class="ok" id="sOk">✔ 0</span>
+      <span class="bad" id="sBad">✘ 0</span>
+      <span id="sPct">Scor: –</span>
+    </div>
+    <div class="controls">
+      <select id="fCat" aria-label="Categorie">
+        <option value="">Toate categoriile</option>
+        <option>Origine/Inserție</option>
+        <option>Acțiune</option>
+        <option>Inervație</option>
+      </select>
+      <select id="fReg" aria-label="Regiune">
+        <option value="">Toate regiunile</option>
+        <option>Bazin</option>
+        <option>Coapsă</option>
+        <option>Gambă</option>
+        <option>Picior</option>
+      </select>
+      <select id="fState" aria-label="Stare">
+        <option value="">Toate întrebările</option>
+        <option value="unanswered">Nerezolvate</option>
+        <option value="wrong">Doar greșite</option>
+      </select>
+      <button class="tool" id="bShuffle" type="button">🔀 Amestecă</button>
+      <button class="tool" id="bOrder" type="button">↕ Ordine inițială</button>
+      <button class="tool" id="bReset" type="button">↺ Resetează</button>
+    </div>
+    <div class="progress"><div id="prog"></div></div>
+  </div>
+</div>
+
+<main id="list"></main>
+
+<footer>
+  Răspunsurile se salvează automat în browser (localStorage). Apasă „Resetează” pentru a începe din nou.
+</footer>
+
 <script>
-const CH={
-  1:"Introducere în biologia celulară și moleculară (pag. 1–17)",
-  2:"Învelișul celular. Biologia moleculară a membranelor biologice (pag. 18–56)",
-  3:"Funcțiile plasmalemei I – transportul membranar (pag. 57–121)",
-  4:"Funcțiile plasmalemei II – semnalizarea celulară (pag. 122–175)",
-  5:"Citoscheletul (pag. 176–207)"
-};
-const Q=[
-// ===== CAPITOLUL 1 =====
-{c:1,p:4,q:"Conform teoriei panspermiei:",o:["Viața provine din spațiul extraterestru","Materia vie a apărut din materie ne-vie, pe Pământ","Organismele apar spontan din materie în descompunere","Viața a apărut în izvoarele hidrotermale submarine"],a:0,e:"Panspermia susține originea extraterestră a vieții. Apariția materiei vii din materie ne-vie este ideea lui Oparin și Haldane, iar apariția spontană a organismelor este teoria generației spontane (abiogeneza).",s:"Teoria panspermiei – viața provine din spațiul extraterestru"},
-{c:1,p:5,q:"Oparin și Haldane au susținut că:",o:["Viața a fost adusă pe Pământ de meteoriți","Materia vie a apărut din materie ne-vie","Celulele au apărut numai din alte celule preexistente","Primele celule erau eucariote"],a:1,e:"Oparin și Haldane au propus formarea spontană a materiei vii din materie ne-vie și aranjarea spontană în structuri de tip celular delimitate de o membrană.",s:"Oparin și Haldane – materia vie a apărut din materie ne-vie • Formare spontană • Aranjare spontană în structuri de tip celular (membrana – separare de mediul extern)"},
-{c:1,p:6,q:"Teoria generației spontane mai este numită și:",o:["Panspermie","Biogeneză","Abiogeneză","Teoria supei primordiale"],a:2,e:"Generația spontană este numită în curs abiogeneză. Panspermia și supa primordială sunt teorii distincte.",s:"Teoria generației spontane – abiogeneza"},
-{c:1,p:7,q:"Conform teoriei supei primordiale, atmosfera Pământului primitiv era:",o:["Oxidantă, bogată în O₂","Reducătoare","Inertă, alcătuită numai din azot","Neutră, fără surse de energie"],a:1,e:"Primul dintre cele 4 principii ale teoriei supei primordiale este că atmosfera primitivă era reducătoare, expusă unor surse variate de energie.",s:"Teoria supei primordiale (Oparin, Haldane) – restrânsă la 4 principii: • atmosfera Pământului primitiv – reducătoare • expusă unor variate surse de energie – a generat compuși organici simpli (monomeri)"},
-{c:1,p:7,q:"În teoria supei primordiale, monomerii s-au concentrat preferențial în:",o:["Straturile superioare ale atmosferei","Calotele glaciare","Țărmuri și izvoare hidrotermale submarine","Interiorul meteoriților"],a:2,e:"Monomerii s-au acumulat într-o „supă” și s-au concentrat în regiuni preferențiale: țărmuri și izvoare hidrotermale submarine. Ulterior s-au format acolo polimerii.",s:"monomerii s-au acumulat într-o supă, concentrându-se în unele regiuni preferențiale (țărmuri, izvoare hidrotermale submarine) • ulterior în supa monomerică s-au format structuri polimerice"},
-{c:1,p:8,q:"În experimentul lui Miller, amestecul gazos supus descărcărilor electrice conținea:",o:["O₂, CO₂ și N₂","H₂, CH₄, NH₃ și vapori de apă","Numai CO₂ și vapori de apă","He, Ar și O₃"],a:1,e:"Miller a reprodus atmosfera reducătoare primitivă cu H₂, CH₄ (metan), NH₃ și vapori de apă, supuse descărcărilor electrice. Oxigenul lipsea.",s:"Miller's Experiment… Electrodes discharge ionizing spark – H₂, CH₄, NH₃ … H₂O vapor"},
-{c:1,p:8,q:"Care dintre următorii compuși NU este menționat în condensatul obținut în experimentul lui Miller?",o:["Nitrili (ex. HCN)","Aminoacizi D și L (ex. ala, asp)","Acizi nucleici (ADN)","Uree, lactat, acetat"],a:2,e:"Condensatul conținea nitrili (HCN), aldehide, aminoacizi D și L, uree, lactat și acetat, adică molecule organice simple. Acizii nucleici nu apar pe listă.",s:"The condensate contains: C≡N (nitrile) compounds, e.g., HCN; aldehydes; D & L amino acids, e.g., ala, asp…; urea, lactate, acetate"},
-{c:1,p:9,q:"Care dintre următoarele este o proprietate comună a tuturor celulelor?",o:["Decodificarea informației se face prin ADN","Codul genetic este același pentru toate celulele","Sinteza proteinelor are loc în lizozomi","Plasmalema este de natură gluco-lipidică"],a:1,e:"Codul genetic este universal. Celelalte variante sunt greșite: decodificarea se face prin ARN, sinteza proteinelor pe ribozomi, iar plasmalema este lipo-proteică.",s:"Proprietăți comune ale celulelor: Înmagazinarea informațiilor în ADN; Codul genetic – același pentru toate celulele; Decodificarea informației – ARN; Sinteza proteinelor – ribozomi; … Separarea de mediul înconjurător – plasmalemă de natură lipo-proteică"},
-{c:1,p:10,q:"Dimensiunea celulelor procariote este de aproximativ:",o:["0,01–0,1 μm","1–5 μm","10–100 μm","100–500 μm"],a:1,e:"Procariotele măsoară 1–5 μm. Eucariotele sunt mai mari, de 10–100 μm.",s:"CELULELE PROCARIOTE VS EUCARIOTE: 1–5 μm, Structură simplă, Nucleul fără înveliș … / 10–100 μm, Structură complexă, Nucleu are înveliș"},
-{c:1,p:10,q:"Peretele celular al procariotelor conține:",o:["Celuloză","Chitină","Peptidoglicani","Colagen"],a:2,e:"La procariote peretele celular conține peptidoglicani. Chitina și celuloza apar în peretele eucariotelor (fungi, plante).",s:"Peptidoglicani în peretele celular … (procariote) / Chitină/celuloză în peretele celular … (eucariote)"},
-{c:1,p:10,q:"Celulele procariote și eucariote au în comun următoarele, CU EXCEPȚIA:",o:["ADN","Ribozomi","Membrană celulară","Învelișul nuclear"],a:3,e:"Procariotele au nucleul fără înveliș. ADN-ul, ribozomii, membrana celulară și citoplasma sunt comune ambelor tipuri de celule.",s:"Nucleul fără înveliș (procariote) … Nucleu are înveliș (eucariote) … [elemente comune:] ADN, Ribozomi, Membrană celulară, Citoplasmă"},
-{c:1,p:11,q:"Glicolema, situată la fața externă a membranei celulare, este:",o:["O structură fibrilară polizaharidică","Un perete celulozic rigid","Un strat dublu de fosfolipide","O rețea de filamente intermediare"],a:0,e:"Glicolema este o structură fibrilară polizaharidică de pe fața externă a plasmalemei. Peretele celulozic rigid este specific celulelor vegetale.",s:"Barieră • La fața externă – glicolema (structură fibrilară polizaharidică) • Specializări ale plasmalemei"},
-{c:1,p:11,q:"La celulele vegetale, plasmalema este dublată la exterior de:",o:["Un perete de peptidoglicani","Un perete celulozic rigid","O lamină nucleară","Un strat de chitină"],a:1,e:"Celulele vegetale au în exteriorul plasmalemei un perete celulozic rigid. Peptidoglicanii caracterizează bacteriile, iar chitina fungii.",s:"Celulele vegetale – plasmalema dublată la exterior de un perete celulozic rigid"},
-{c:1,p:12,q:"Reticulul endoplasmatic granular (REG) are rol în:",o:["Sinteza proteinelor de structură și de export","Oxidarea acizilor grași","Producerea peroxidului de hidrogen","Fosforilarea oxidativă"],a:0,e:"Cursul atribuie REG sinteza proteinelor de structură și de export, iar REN sinteza și secreția celulară. Oxidarea acizilor grași ține de peroxizomi, iar fosforilarea oxidativă de mitocondrii.",s:"Reticulul endoplasmatic • REN – sinteză și secreție celulară • REG – sinteza proteinelor de structură și export"},
-{c:1,p:13,q:"Complexul Golgi:",o:["Are poziție perinucleară și sortează, modifică și exportă proteinele sintetizate","Este un organit ne-membranar format din ribonucleoproteine","Conține hidrolaze responsabile de autofagie","Are membrană dublă și produce ATP"],a:0,e:"Golgi este perinuclear și se ocupă de sortarea, modificarea și exportul proteinelor, plus reciclarea membranelor. Celelalte variante descriu ribozomii, lizozomii și mitocondriile.",s:"Complexul Golgi • Perinuclear • Sortarea, modificarea și exportul proteinelor sintetizate • Reciclarea membranelor"},
-{c:1,p:14,q:"Mitocondriile se caracterizează prin:",o:["Membrană simplă și conținut de hidrolaze","Membrană dublă și enzime ale fosforilării oxidative (producere de ATP)","Absența membranei și rol în sinteza proteică","Rol în producerea/descompunerea H₂O₂"],a:1,e:"Mitocondriile au membrană dublă, cameră internă și externă și conținut enzimatic pentru fosforilarea oxidativă, adică sinteza de ATP.",s:"Mitocondrii • Membrană dublă • Camera internă, externă • Conținut enzimatic – fosforilare oxidativă – ATP"},
-{c:1,p:15,q:"Lizozomii:",o:["Conțin hidrolaze și realizează heterofagie și autofagie","Oxidează acizii grași și produc H₂O₂","Sunt ne-membranari și sintetizează proteine","Organizează microtubulii în diviziune"],a:0,e:"Lizozomii au conținut de hidrolaze și realizează heterofagia și autofagia. Oxidarea acizilor grași și metabolismul H₂O₂ țin de peroxizomi.",s:"Lizozomi • Conținut enzimatic (hidrolaze) • Heterofagie • Autofagie"},
-{c:1,p:15,q:"Producerea și descompunerea peroxidului de hidrogen, precum și oxidarea acizilor grași, sunt funcții ale:",o:["Lizozomilor","Peroxizomilor","Ribozomilor","Centriolilor"],a:1,e:"Peroxizomii produc și descompun H₂O₂ și oxidează acizii grași. Lizozomii fac heterofagie și autofagie cu ajutorul hidrolazelor.",s:"Peroxizomi • Conținut enzimatic • Producerea/descompunerea peroxidului de hidrogen • Oxidarea acizilor grași"},
-{c:1,p:16,q:"Ribozomii sunt:",o:["Organite cu membrană dublă","Organite ne-membranare, formate din ribonucleoproteine","Vezicule ce conțin hidrolaze acide","Structuri formate din tubulină"],a:1,e:"Ribozomii sunt organite ne-membranare din ribonucleoproteine, liberi în citoplasmă sau atașați de RE, și intervin în sinteza proteică.",s:"Ribozomi • Ne-membranari • Formați din ribonucleoproteine • Liberi în citoplasmă / atașați RE • Intervin în sinteza proteică"},
-{c:1,p:17,q:"Centriolii sunt implicați în următoarele, CU EXCEPȚIA:",o:["Motilitate","Organizarea microtubulilor","Diviziunea celulară","Sinteza proteică"],a:3,e:"Centriolii intervin în motilitate, organizarea microtubulilor și diviziunea celulară. Sinteza proteică are loc pe ribozomi.",s:"Centriolii • Implicați în: • Motilitate • Organizarea MT • Diviziunea celulară"},
-// ===== CAPITOLUL 2 =====
-{c:2,p:20,q:"Modelul membranei formate din strat dublu de fosfolipide a fost propus în 1935 de:",o:["Ernest Overton","Goerter și Grendel","Danielli, Harvey și Davson","Robertson"],a:1,e:"În 1935 Goerter și Grendel au propus stratul dublu de fosfolipide. Overton (1895) propusese un singur strat de lipide, Danielli și colaboratorii modelul „sandwich”, iar Robertson membrana unită.",s:"1895 – Ernest Overton – membrana celulară constă din lipide dispuse într-un singur strat • 1935 – Goerter și Grendel – strat dublu de fosfolipide • Danielli, Harvey, Davson – strat dublu de fosfolipide și proteine (sandwich) • Robertson – teoria membranei unite"},
-{c:2,p:21,q:"Modelul membranar în mozaic fluid a fost propus de:",o:["Robertson","Goerter și Grendel","Singer și Nicholson (1975)","Overton (1895)"],a:2,e:"Singer și Nicholson au descris membrana ca bistrat lipidic cu proteine atașate intern, extern și transmembranar. Membranele sunt structuri dinamice și asimetrice.",s:"Singer și Nicholson – 1975 • Bistratul lipidic – structura de bază a membranelor • proteinele atașate intern, extern și transmembranar … Modelul membranar în mozaic fluid"},
-{c:2,p:22,q:"Compoziția moleculară a membranei celulare, conform cursului, este:",o:["Lipide 40%, proteine 52%, glucide 8%","Lipide 52%, proteine 40%, glucide 8%","Lipide 60%, proteine 30%, glucide 10%","Lipide 75%, proteine 20%, glucide 5%"],a:1,e:"Lipidele au cea mai mare pondere (52%), urmate de proteine (40%) și glucide (8%).",s:"Lipide 52% • Proteine 40% • Glucide (carbohidrați) 8% – Structura moleculară a membranei"},
-{c:2,p:24,q:"Porțiunea hidrofilă a moleculei de colesterol este reprezentată de:",o:["Cele 4 inele de carbon","Gruparea OH legată la C3 din primul inel","Coada de acid gras și sfingozina","Reziduul glucidic"],a:1,e:"La colesterol partea hidrofilă este gruparea OH de la C3, iar partea hidrofobă este restul moleculei, cu cele 4 inele de C. Reziduul glucidic este partea hidrofilă a glicolipidelor.",s:"Hidrofilă: … Gruparea OH legată la C3 din primul inel al colesterolului • Hidrofobă: … Întreaga moleculă formată din 4 inele de C (colesterol)"},
-{c:2,p:25,q:"La fosfogliceride, alcoolul din capul hidrofil (colina, etanolamina, serina sau inozitolul) se leagă de glicerol prin intermediul unei grupări fosfat, formând:",o:["Un ester al sfingozinei","Esterul fosforic al glicerolului","O legătură glicozidică","O legătură peptidică"],a:1,e:"Prin legarea alcoolului de glicerol printr-o grupare fosfat se formează esterul fosforic al glicerolului, care constituie capul hidrofil, orientat spre exteriorul bistratului.",s:"cap hidrofil – exteriorul bistratului lipidic; alcătuit dintr-un alcool (colina, etanolamina, serina sau inozitolul) – se leagă prin intermediul unei grupări fosfat la glicerol – se formează esterul fosforic al glicerolului"},
-{c:2,p:26,q:"Ce fosfogliceridă este implicată, conform cursului, în transmiterea informațiilor prin hormoni?",o:["Fosfatidilcolina","Fosfatidiletanolamina","Fosfatidilserina","Fosfatidilinozitolul"],a:2,e:"Cursul leagă fosfatidilserina de transmiterea informațiilor prin hormoni. Fosfatidilcolina ține de integritatea membranei, fosfatidiletanolamina de creștere și dezvoltare, iar fosfatidilinozitolul de flexibilitate și semnalizare celulară.",s:"Fosfatidilcolina (integritatea membranei, diferențierea și regenerarea celulară) • Fosfatidiletanolamină (creștere și dezvoltare) • Fosfatidilserina (implicată în transmiterea informațiilor prin hormoni) • Fosfatidilinozitol (flexibilitatea membranelor, transmiterea semnalelor celulare)"},
-{c:2,p:27,q:"Fiecare dublă legătură dintr-un acid gras membranar:",o:["Rigidizează coada fosfolipidului","Determină o curbură a cozii fosfolipidului","Transformă coada într-o regiune hidrofilă","Nu influențează fluiditatea membranei"],a:1,e:"Fiecare dublă legătură curbează coada. Lungimea și saturarea cozilor influențează fluiditatea membranei.",s:"Fiecare dublă legătură determină o curbură a cozii fosfolipidelor. Diferențele între lungimea și saturarea cozii – influență asupra fluidității membranelor biologice."},
-{c:2,p:28,q:"În structura sfingomielinei:",o:["Acidul gras se leagă de gruparea hidroxil terminală, iar fosfocolina de gruparea amino","Acidul gras se leagă de gruparea amino, iar fosfocolina de gruparea hidroxil terminală","Glicerolul leagă două lanțuri de acizi grași","Un reziduu de acid sialic se leagă de gruparea amino"],a:1,e:"Sfingomielina derivă din sfingozină: coada de acid gras se atașează la gruparea amino, iar fosfocolina la gruparea OH terminală. Glicerolul aparține fosfogliceridelor.",s:"Sfingomielina – o coadă de acizi grași – atașată la gruparea amino și o grupare fosfocolină – atașată la gruparea hidroxil terminală"},
-{c:2,p:31,q:"Principalul constituent al mielinei, cu rol de izolator electric, este reprezentat de:",o:["Gangliozide","Galactocerebrozide","Fosfatidilinozitol","Colesterol"],a:1,e:"Galactocerebrozidele sunt principalul constituent al mielinei. Gangliozidele, încărcate negativ datorită acidului sialic, se găsesc mai ales în plasmalema neuronilor.",s:"Galactocerebrozidele – principalul constituent al mielinei, care au rol de izolator electric"},
-{c:2,p:31,q:"Gangliozidul GM1 are rol de:",o:["Izolator electric în mielină","Receptor pentru toxina holerică","Transportor de glucoză","Ancoră pentru actină"],a:1,e:"GM1 este receptorul de la suprafața celulei pentru toxina bacteriană care produce diareea din holeră.",s:"Gangliozidul GM1 – receptor la suprafața celulei pentru toxina bacteriană care provoacă diareea debilitantă din holeră"},
-{c:2,p:33,q:"Care afirmație despre colesterol este corectă?",o:["Este o moleculă mică, liniară, puternic hidrofilă","Este o moleculă mare, discoidală, cu 4 inele de C și OH la C3, care conferă rigiditate","Are două cozi de acizi grași legate la glicerol","Gruparea OH este orientată spre centrul bistratului"],a:1,e:"Colesterolul este mare, discoidal, cu 4 inele de C fuzionate și o grupare OH la C3, și conferă un grad de rigiditate. Gruparea OH vine în contact cu capetele hidrofile ale fosfolipidelor.",s:"Este o moleculă mare, de formă discoidală, cu 4 inele de C ce fuzionează având o grupare hidroxil la C3 – grad de rigiditate … gruparea hidroxil – în contact cu gruparea hidrofilă a fosfolipidelor"},
-{c:2,p:35,q:"Într-un mediu apos, moleculele amfifile în formă de con formează:",o:["Bistraturi","Micele","Lipozomi multilamelari","Canale ionice"],a:1,e:"Moleculele amfifile în formă de con formează micele, iar cele cilindrice, cum sunt fosfolipidele, formează bistraturi.",s:"Moleculele amfifile în formă de con – micele • Moleculele amfifile în formă de cilindru (fosfolipidele) – bistraturi"},
-{c:2,p:37,q:"Cea mai frecventă și cea mai rapidă mișcare a lipidelor membranare este:",o:["Mișcarea flip-flop","Difuzia laterală","Flexia cozilor","Mișcarea de basculare transversală"],a:1,e:"Difuzia laterală este cea mai frecventă și cea mai rapidă. Mișcările de rotație sunt și ele foarte rapide, dar flip-flop-ul (trecerea dintr-un monostrat în altul) este foarte rar.",s:"difuzia laterală – cea mai frecventă și cea mai rapidă • mișcări de rotație – foarte rapide • mișcări de basculare – flip-flop – migrarea dintr-un monostrat în altul (foarte rare)"},
-{c:2,p:38,q:"În plasmalema eritrocitului, fosfatidiletanolamina și fosfatidilserina se găsesc:",o:["În jumătatea externă","În jumătatea internă","În proporții egale în ambele monostraturi","Numai în glicocalix"],a:1,e:"Membrana este asimetrică: fosfatidilcolina și sfingomielina sunt în jumătatea externă, iar fosfatidiletanolamina și fosfatidilserina în cea internă. Sarcina negativă a fosfatidilserinei creează o diferență de încărcare electrică între monostraturi.",s:"în plasmalema eritrocitului: fosfatidilcolina și sfingomielina – jumătatea externă • fosfatidiletanolamina și fosfatidilserina – jumătatea internă"},
-{c:2,p:39,q:"Membrana mielinică, cu rol izolator, conține aproximativ:",o:["5% proteine","25% proteine","50% proteine","75% proteine"],a:1,e:"Cantitatea și tipul proteinelor reflectă funcția membranei. Membrana mielinică, izolatoare, are doar aproximativ 25% proteine.",s:"Cantitățile şi tipurile de proteine dintr-o membrană reflectă funcția sa (membrana mielinică conține aproximativ 25% proteine şi are rol izolator)"},
-{c:2,p:42,q:"Proteinele membranare periferice:",o:["Stabilesc legături covalente cu bistratul lipidic","NU stabilesc legături covalente și se atașează necovalent de grupările polare ale lipidelor sau de proteinele transmembranare","Traversează complet bistratul lipidic","Sunt fixate exclusiv prin punți disulfurice de colesterol"],a:1,e:"Proteinele periferice se atașează necovalent de grupările polare ale lipidelor sau de domeniile extramembranare ale proteinelor transmembranare. Proteinele transmembranare sunt cele care formează legături puternice, de tip covalent.",s:"Proteinele periferice • NU stabilesc legături covalente cu dublul strat lipidic • se atașează necovalent de: grupările polare ale lipidelor; domeniile extramembranare ale proteinelor transmembranare"},
-{c:2,p:47,q:"Oligozaharidul legat de gruparea amino a asparaginei este format din:",o:["4 resturi glucidice","12 resturi glucidice organizate în jurul unui nucleu de manoză","2 resturi de acid sialic","20 de resturi de galactoză"],a:1,e:"Legat de asparagină se găsește un oligozaharid mare, cu 12 resturi glucidice în jurul unui nucleu de manoză. De serină sau treonină se leagă un oligozaharid mic, cu 4 resturi.",s:"între gruparea amino a unui AA (asparagina) și un oligozaharid mare, format din 12 resturi glucidice, organizate în jurul unui nucleu de manoză • între gruparea hidroxil a serinei sau treoninei și un oligozaharid mic, format din 4 resturi glucidice"},
-{c:2,p:49,q:"Conform cursului, în membranele organitelor (aparat Golgi și RE), lanțurile oligozaharidice sunt orientate spre:",o:["Fața extracelulară","Fața citoplasmatică","Interiorul bistratului lipidic","Nucleu"],a:1,e:"Răspunsul urmează formularea din curs. În plasmalemă oligozaharidele sunt pe fața extracelulară, iar în membranele Golgi și RE cursul le plasează pe fața citoplasmatică.",s:"În membranele plasmatice, lanțurile oligozaharidice – fața extracelulară … În membranele organitelor (aparat Golgi și RE) – fața citoplasmatică"},
-{c:2,p:53,q:"În microscopie electronică, glicocalixul apare ca un material fibrilar cu grosimea totală de aproximativ:",o:["10 nm","50 nm (componenta internă 20 nm + externă 30 nm)","100 nm","500 nm"],a:1,e:"Glicocalixul are aproximativ 50 nm: o componentă internă de 20 nm și una externă de 30 nm.",s:"ME – material fibrilar ~ 50 nm, format din două componente: internă – grosime de 20 nm • externă – grosime de 30 nm"},
-{c:2,p:55,q:"Glicocalixul este rezistent la enzimele mucolitice și proteolitice, CU EXCEPȚIA:",o:["Tripsinei și pepsinei","Hialuronidazei și neuraminidazei","Amilazei și lipazei","Colagenazei și elastazei"],a:1,e:"Hialuronidaza și neuraminidaza sunt singurele excepții menționate de curs la rezistența glicocalixului.",s:"Structura de rezistență la enzimele mucolitice și proteolitice (în afară de hialuronidază și neuraminidază)"},
-// ===== CAPITOLUL 3 =====
-{c:3,p:62,q:"Proteinele cărăuș care transportă un singur ion sau o singură moleculă în sensul gradientului de concentrație (ex. GLUT) sunt:",o:["Proteine simport","Proteine uniport","Proteine antiport","Pompe ionice de tip P"],a:1,e:"Uniportul transportă o singură specie în sensul gradientului, ca în difuzia facilitată a glucozei prin GLUT. Co-transportorii (simport sau antiport) transportă 2 specii folosind energia unui gradient electrochimic.",s:"proteine uniport – transportă un singur ion / moleculă în sensul gradientului de concentrație. Ex: difuzia facilitată de proteine cărăuș – cărăușii glucozei (GLUT)"},
-{c:3,p:65,q:"Coeficientul de partiție (K) se măsoară cu ajutorul:",o:["Unui amestec ulei–apă","Unei soluții de NaCl izotonice","Unui gradient de zaharoză","Unei membrane de dializă"],a:0,e:"K se determină prin agitarea unui amestec ulei–apă și măsurarea concentrației substanței în fiecare fază. Cu cât K e mai mare, cu atât substanța e mai liposolubilă și traversează mai rapid membrana.",s:"Coeficientul de partiție (K) – se măsoară cu ajutorul unui amestec ulei – apă … Cu cât acest coeficient are o valoare mai mare, substanța este mai liposolubilă și traversează mai rapid membrana"},
-{c:3,p:70,q:"Valinomicina este un ionofor cărăuș care transportă:",o:["Na⁺","K⁺","Ca²⁺ și Mg²⁺","H⁺"],a:1,e:"Valinomicina, un polimer inelar, transportă K⁺. A23187 transportă cationi divalenți (Ca²⁺, Mg²⁺), iar FCCP face membrana permeabilă pentru H⁺.",s:"Valinomicina • polimer cu structură inelară • transportă K⁺, conform gradientului său electrochimic"},
-{c:3,p:70,q:"Ionoforul FCCP:",o:["Transportă cationi divalenți și crește Ca²⁺ citoplasmatic","Permeabilizează selectiv membranele pentru H⁺, disipând gradientul mitocondrial și blocând producția de ATP","Formează canale în membranele bogate în steroli","Este specific pentru Na⁺"],a:1,e:"FCCP face membranele selectiv permeabile pentru H⁺. Gradientul de protoni al membranei mitocondriale interne se disipă și producția de ATP se blochează.",s:"FCCP • permeabilizează membranele, selectiv, pentru H⁺ • utilizat, adesea, pentru disiparea gradientului electrochimic al H⁺ prezent la nivelul membranei interne mitocondriale, blocând producția mitocondrială de ATP"},
-{c:3,p:71,q:"Gramicidina A:",o:["Este un ionofor cărăuș specific pentru K⁺","Formează canale specifice pentru Na⁺, prin dimerizarea unor monomeri cu conformație β-helix","Este un medicament antifungic care acționează pe steroli","Transportă cationi divalenți"],a:1,e:"Gramicidina A este un ionofor canal specific pentru Na⁺, produs de bacterii. Monomerii au conformație β-helix, iar canalul funcțional se formează prin dimerizare, ducând la aflux de Na⁺ și eflux de K⁺.",s:"Gramicidina A • specific pentru Na⁺ • produsă de anumite bacterii … Monomerii de gramicidină formează o conformație β-helix în membrane. Dimerizarea – canalul funcțional"},
-{c:3,p:71,q:"Filipina, nistatina și amfotericina B:",o:["Sunt ionofori cărăuș pentru K⁺","Formează canale în membranele cu procent ridicat de steroli (fungi), fiind antifungice","Inhibă pompa de Na⁺/K⁺","Blochează canalele de calciu tip L"],a:1,e:"Acești ionofori canal formează canale în membranele bogate în steroli, cum sunt cele ale fungilor, așa că sunt folosiți ca antifungice.",s:"Filipina • Nistatina • Amfotericina B • formează canale în membranele care conțin un procent ridicat de steroli (fungi) • medicamente antifungice"},
-{c:3,p:78,q:"Preluarea excesivă de Ca²⁺ de către neuronii post-sinaptici prin receptorul NMDA pentru glutamat este numită:",o:["Excitotoxicitate","Desensibilizare","Transcitoză","Potențare sinaptică"],a:0,e:"Receptorul NMDA are permeabilitate mare pentru Ca²⁺. Preluarea Ca²⁺ prin el se numește excitotoxicitate și este implicată în boli neurodegenerative.",s:"receptorul pentru glutamat tip NMDA (acid N-metil-D-aspartic) (cu permeabilitate mare pentru Ca²⁺) contribuie la preluarea ionilor de Ca²⁺ de către neuronii post-sinaptici … mecanismul este numit excitotoxicitate – implicat în boli neurodegenerative"},
-{c:3,p:80,q:"În difuzia facilitată de proteine cărăuș, constanta KM reprezintă:",o:["Viteza maximă de transport","Concentrația substanței la care viteza de transport atinge jumătate din Vmax","Coeficientul de partiție ulei–apă","Grosimea membranei"],a:1,e:"KM măsoară afinitatea transportorului pentru substrat și este concentrația la care viteza ajunge la Vmax/2, după o cinetică Michaelis–Menten. În difuzia facilitată coeficientul K este irelevant.",s:"măsura afinității transportorului pentru substrat – KM • egală cu concentrația substanței când viteza de transport atinge jumătate din valoarea maximă Vmax • se desfășoară … conform unei cinetici Michaelis – Menten"},
-{c:3,p:82,q:"Transportorul de glucoză sensibil la insulină, prezent în celulele musculare și adipocite, este:",o:["GLUT1","GLUT2","GLUT4","GLUT5"],a:2,e:"GLUT4 se află în vezicule din mușchi și adipocite și este translocat în plasmalemă sub acțiunea insulinei. GLUT2 este în ficat și celulele β pancreatice, GLUT5 transportă fructoza, iar GLUT1 se găsește în eritrocite.",s:"Glut 2 – în ficat și în celulele β secretoare de insulină din pancreas • Glut 4 – în celulele musculare și adipocite – celule care răspund la insulină – prin creșterea preluării glucozei • Glut 5 transportă fructoza • Glut 1 – în eritrocite"},
-{c:3,p:85,q:"Mutațiile genei care codifică aquaporina 2 (AQP2) determină:",o:["Edem cerebral","Insensibilitate renală la vasopresină","Fibroză chistică","Rezistență multidrog"],a:1,e:"AQP2 modulează acțiunea antidiuretică a ADH (vasopresina), iar mutațiile ei produc insensibilitate renală la vasopresină. Echilibrul hidric al creierului ține de AQP4.",s:"AQP2 are rol modulator în acțiunea antidiuretică a ADH • Mutațiile genei care codifică AQP2 – insensibilitate renală la vasopresină • AQP4 are un rol important în echilibrul hidric al creierului"},
-{c:3,p:89,q:"Pompele ionice de tip F (ATP-sintetaze) se găsesc în:",o:["Membrana endozomilor și a veziculelor sinaptice","Membrana bacteriilor și a mitocondriilor","Plasmalema celulelor parietale gastrice","Membrana reticulului sarcoplasmic"],a:1,e:"Pompele de tip F se găsesc în membrana bacteriilor și a mitocondriilor. Lucrează în sens invers și sintetizează ATP din ADP și Pi folosind fluxul de protoni. Pompele de tip V se găsesc în endozomi, Golgi și veziculele de secreție.",s:"Pompele ionice de tip F (energy coupling factor) • membrana bacteriilor și în cea a mitocondriilor – rol deosebit de important în sinteza de ATP, fiind numite și ATP-sintetaze"},
-{c:3,p:90,q:"Pompa de Na⁺/K⁺ (ATP-aza Na⁺/K⁺):",o:["Este un dimer αβ de 100.000 Da","Este un tetramer 2α2β de 300.000 Da, subunitatea β fiind o glicoproteină necatalitică","Transportă ionii în sensul gradientului de concentrație","Are subunitatea β catalitică"],a:1,e:"Pompa de Na⁺/K⁺ are 2 subunități α, mari și catalitice, și 2 subunități β, glicoproteine necatalitice. Formează un tetramer de 300.000 Da care hidrolizează ATP și transportă ionii împotriva gradientului.",s:"2 subunități α și 2 subunități β: subunitatea mare catalitică – alfa • subunitatea mică necatalitică – beta – glicoproteină • subunitățile se asociază sub forma unui tetramer (300.000 Da)"},
-{c:3,p:94,q:"Activarea pompei de H⁺/K⁺ din celulele parietale gastrice este declanșată de legarea:",o:["Acetilcolinei de receptorii nicotinici","Histaminei de receptorii H2","Insulinei de receptorul tirozin-kinazic","Glucagonului de receptorul Gs"],a:1,e:"Bolul alimentar declanșează eliberarea de histamină, care se leagă de RH2 pe celulele parietale. Veziculele cu pompe migrează spre polul apical, fuzionează cu plasmalema și pompa se activează.",s:"Prezența bolului alimentar – cascadă de răspunsuri celulare stimulate hormonal – eliberarea histaminei (se leagă la RH2 – cel. parietale) • Activarea RH2 – deplasarea veziculelor – polul apical, fuzionarea lor cu plasmalema … și activarea pompei"},
-{c:3,p:96,q:"Proteina supraexprimată de celulele tumorale, care pompează medicamentele anticanceroase în afara celulei, este:",o:["CFTR","MDR ATP-aza P170","Pompa de tip V","GLUT1"],a:1,e:"MDR ATP-aza P170 este un transportor ABC care folosește ATP pentru a scoate din celulă molecule hidrofobe, inclusiv majoritatea medicamentelor anticanceroase. Funcționează și ca un canal de Cl⁻ sensibil la volum.",s:"Celulele tumorale supraexprimă aceste proteine – MDR ATP-aza P170 • pompează spre exteriorul celulei diferite medicamente … utilizează energia furnizată de ATP, pentru a pompa molecule hidrofobe (majoritatea medicamentelor anti-cancer)"},
-{c:3,p:97,q:"Defectele genetice ale proteinei CFTR determină:",o:["Diabet insipid nefrogen","Mucoviscidoza (fibroza chistică a pancreasului)","Holera","Rezistența multidrog"],a:1,e:"CFTR este un canal de Cl⁻. Când e defect, Cl⁻ nu mai este eliminat și apa nu mai este atrasă, așa că secrețiile devin prea vâscoase: aceasta este fibroza chistică (mucoviscidoza).",s:"CFTR este un canal de Cl⁻ • Defectele genetice ale CFTR – fibroza chistică a pancreasului (mucoviscidoza) … Cl⁻ nu este eliminat / apa nu este atrasă"},
-{c:3,p:100,q:"Furosemidul acționează prin:",o:["Inhibarea pompei de H⁺/K⁺","Inhibarea simportului Na⁺/K⁺/2Cl⁻ din celulele ansei lui Henle","Blocarea aquaporinei 2","Activarea canalelor de Cl⁻ CFTR"],a:1,e:"Furosemidul inhibă simportul Na⁺/K⁺/2Cl⁻ din celulele ansei lui Henle și reduce astfel reabsorbția de NaCl.",s:"Furosemidul – inhibă simportul Na⁺/K⁺/Cl⁻ din plasmalema celulelor ansei lui Henle, reducând reabsorbția Na⁺/Cl⁻"},
-{c:3,p:110,q:"În endocitoza mediată de receptori, clatrina polimerizează sub forma unei structuri numite:",o:["Triskelion","Coatomer","Caveolă","Desmozom"],a:0,e:"Clatrina formează triskelioni, care împreună cu adaptina și dinamina alcătuiesc depresiunile acoperite. Coatomerii (COP I și COP II) sunt alt tip de înveliș vezicular.",s:"Depresiunile – ansamblu de proteine: adaptina, clatrina, dinamina • Clatrina polimerizează într-o structură – triskelion • Funcționează – filtre moleculare"},
-{c:3,p:115,q:"După endocitoza EGF, majoritatea receptorilor pentru EGF:",o:["Sunt reciclați rapid la suprafața celulei","NU sunt reciclați la suprafață, ci sunt degradați în lizozomi împreună cu EGF","Sunt transportați în nucleu","Sunt secretați în mediul extracelular"],a:1,e:"Majoritatea receptorilor EGF nu revin la suprafață, ci sunt degradați în lizozomi împreună cu EGF.",s:"majoritatea receptorilor NU sunt reciclați la suprafața celulară • sunt degradați în lizozomi (împreună cu EGF)"},
-{c:3,p:118,q:"Listeria monocytogenes este capabilă să traverseze bariera hemato-encefalică și placenta prin:",o:["Fagocitoză","Transcitoză","Pinocitoză","Exocitoză constitutivă"],a:1,e:"Transcitoza transferă materialul prin celulă, de la un pol la altul. Cursul o dă pe Listeria ca exemplu patogenic de transcitoză, ce îi permite să treacă BHE și placenta.",s:"TRANSCITOZA … Ex: insulină, transferină, IgA, IgG … Patogeneza: Listeria monocytogenes – capabilă să treacă BHE / placenta"},
-{c:3,p:120,q:"Veziculele acoperite cu COP II asigură transportul:",o:["Din cisternele Golgi spre RER (retrograd)","De la RER spre aparatul Golgi (export de proteine nou sintetizate)","De la plasmalemă spre endozomi","Din lizozomi spre nucleu"],a:1,e:"COP II transportă de la RER la Golgi și exportă proteinele nou sintetizate. COP I face transportul retrograd, din Golgi spre RER.",s:"COP I din cisternele Golgi la RER – cale de transport retrograd care reciclează selectiv proteinele • COP II de la RER la Golgi – exportul selectiv de proteine nou sintetizate"},
-// ===== CAPITOLUL 4 =====
-{c:4,p:125,q:"Comunicarea directă, permanentă, între celule se realizează prin:",o:["Joncțiuni GAP","Hormoni eliberați în sânge","Neurotransmițători","Molecule legate de plasmalemă la celulele sistemului imun"],a:0,e:"Comunicarea directă este fie permanentă, prin joncțiuni GAP, fie temporară, prin molecule legate de plasmalemă în sistemul imun. Hormonii și neurotransmițătorii servesc comunicarea indirectă, la distanță.",s:"Comunicarea directă – contact direct – permanent – joncțiuni GAP – temporar – sistemul imun (molecule legate la plasmalemă)"},
-{c:4,p:126,q:"Eliberarea de histamină în reacția alergică locală este un exemplu de semnalizare:",o:["Endocrină","Paracrină","Autocrină","Neurocrină"],a:1,e:"Semnalizarea paracrină acționează în imediata apropiere a celulei emițătoare, prin mediatori locali cu viață scurtă. Cursul dă ca exemplu histamina din reacția alergică locală.",s:"Modul de semnalizare paracrin: imediata apropiere a celulei emițătoare de semnal • mediatori locali – durată scurtă de viață • ex.: eliberarea de histamină – reacție alergică locală"},
-{c:4,p:127,q:"Acronimul APUD, referitor la celulele endocrine disperse, înseamnă:",o:["Amine precursor uptake and decarboxylation","Autocrine paracrine uptake device","Adrenal peptide uptake and degradation","Acid phosphatase unit detection"],a:0,e:"Sistemul APUD (amine precursor uptake and decarboxylation) cuprinde celule endocrine relativ disperse, care eliberează hormoni în sânge.",s:"Celulele cu activitate endocrină (grupate în glande endocrine / relativ disperse în sistemul APUD – amine precursor uptake and decarboxylation) – hormoni – eliberați în fluxul sangvin"},
-{c:4,p:129,q:"Proliferarea citotrofoblastelor sub acțiunea PDGF, cu creșterea placentei, este un exemplu de semnalizare:",o:["Endocrină","Paracrină","Autocrină","Prin joncțiuni GAP"],a:2,e:"În semnalizarea autocrină celula răspunde propriului semnal. Exemplele din curs sunt citotrofoblastele cu PDGF, celulele tumorale, contracția mușchiului neted și agregarea plachetară.",s:"Modul de semnalizare autocrin – Autosemnalizare • Exemple: dezvoltarea embrionară – proliferarea citotrofoblastelor – PDGF … creșterea placentei"},
-{c:4,p:131,q:"Care dintre următoarele molecule semnal NU traversează plasmalema?",o:["Hormonii steroidieni","Hormonii tiroidieni","NO (monoxidul de azot)","Hormonii polipeptidici hidrofili"],a:3,e:"Compușii hidrofili, insolubili în lipide (de exemplu hormonii polipeptidici), nu trec de plasmalemă și au nevoie de lanțul receptor–traductor–amplificator. Steroizii, hormonii tiroidieni, retinoizii, vitamina D, CO și NO traversează membrana.",s:"A. Semnale care traversează plasmalema: Compuși hidrofobi, liposolubili (hormoni steroidieni, tiroidieni, retinoizi, vitamina D) • Molecule hidrofile suficient de mici / non-polare (CO, NO) • B. Semnale care nu traversează plasmalema – necesită lanțul receptor – traductor – amplificator – compuși hidrofilici"},
-{c:4,p:134,q:"Receptorii sunt definiți ca:",o:["Molecule lipidice care leagă ireversibil ligandul","Macromolecule glicoproteice care leagă reversibil și prin complementaritate o moleculă-semnal","Enzime care degradează mesagerii secunzi","Canale ionice permanent deschise"],a:1,e:"Definiția din curs: macromolecule glicoproteice care leagă reversibil și prin complementaritate un ligand.",s:"Definiție: macromolecule glicoproteice care pot lega, reversibil și prin complementaritate, o moleculă-semnal (ligand)"},
-{c:4,p:135,q:"Faptul că acetilcolina acționează atât pe receptori muscarinici (RM), cât și pe receptori nicotinici (RN), ilustrează proprietatea de:",o:["Specificitate","Saturabilitate","Pluralitate","Amplificare"],a:2,e:"Pluralitatea înseamnă că aceeași moleculă informațională are mai multe tipuri de receptori: Ach are RM și RN, adrenalina are Rα și Rβ.",s:"Pluralitatea • aceeași moleculă informațională – mai multe tipuri de receptori: Ach – RM / RN • Adr – Rα / Rβ"},
-{c:4,p:136,q:"Receptorii pentru IP3 sunt localizați:",o:["În plasmalemă","În membrana reticulului endoplasmatic","În nucleu","În citoplasmă, liberi"],a:1,e:"Receptorii pentru IP3 sunt receptori din membrana unui organit, și anume RE. În plasmalemă sunt receptorii pentru hormonii polipeptidici.",s:"Receptori situați la nivelul membranelor biologice: în plasmalemă pentru hormoni polipeptidici; în membrana organitelor: receptorii pentru IP3 (membrana RE)"},
-{c:4,p:138,q:"Care dintre următorii receptori NU are activitate catalitică?",o:["Receptorii tirozin-kinazici","Receptorii cu activitate guanilat-ciclazică","Receptorii cuplați cu proteinele G","Receptorul pentru insulină"],a:2,e:"Fără activitate catalitică sunt receptorii cuplați la canale ionice, receptorii cuplați cu proteinele G și receptorii pentru citokine. RTK, RGC, RTP, receptorii serin-treonin-kinazici și receptorul pentru insulină au activitate catalitică.",s:"Receptori cu activitate catalitică: guanilat-ciclazică, tirozin-kinazici, tirozin-fosfatazici, serin-treonin-kinazici, receptori pentru insulină • Receptori fără activitate catalitică: cuplați la canale ionice, cuplați cu proteinele G, receptori pentru citokine"},
-{c:4,p:139,q:"Peptidul natriuretic atrial (ANP), hormon vasodilatator, acționează prin receptori:",o:["Tirozin-kinazici","Cu activitate guanilat-ciclazică","Cuplați cu proteina Gs","Intracelulari nucleari"],a:1,e:"Prin legarea ANP se activează domeniul guanilat-ciclazic citoplasmatic al receptorului.",s:"Receptorii cu activitate guanilat-ciclazică (RGC) … legarea ligandului – activează domeniul citoplasmatic GC (mecanism valabil pentru ANP) … ANP – hormon vasodilatator"},
-{c:4,p:140,q:"La receptorii tirozin-kinazici (RTK), care dimerizează la cuplarea ligandului, semnalul intracelular este transmis de:",o:["Receptorul de tip I","Receptorul de tip II","Proteina G heterotrimerică","Adenilat-ciclaza"],a:0,e:"Cursul precizează că, după dimerizarea receptorilor de tip I și II, semnalul intracelular este transmis de receptorul de tip I. Exemple de liganzi: EGF, FGF, VEGF.",s:"RTK – tipuri I, II – dimerizează în cadrul procesului de cuplare a ligandului • semnalul intracelular este transmis de receptorul de tip I • EGF, FGF, VEGF, etc."},
-{c:4,p:144,q:"Exemplu de receptor tirozin-fosfatazic (RTP) dat în curs:",o:["Receptorul pentru EGF","Proteina leucocitară CD45","Receptorul pentru ANP","Receptorul muscarinic"],a:1,e:"RTP activează o protein-fosfatază care defosforilează proteine intracitoplasmatice. Exemplul din curs este proteina leucocitară CD45.",s:"Receptori tirozin-fosfatazici (RTP) – după cuplarea ligandului – activează (în domeniul citoplasmatic) protein-fosfataza – rolul de a defosforila unele proteine intracitoplasmatice • Ex: proteina leucocitară CD45"},
-{c:4,p:149,q:"Calea JAK–STAT:",o:["Folosește cAMP ca mesager secund","Este o cale alternativă la sistemul mesagerilor secunzi; dimerii STAT fosforilați se acumulează în nucleu și modifică transcripția","Activează direct fosfolipaza C","Implică receptori cu 7 pasaje transmembranare"],a:1,e:"JAK, cu activitate tirozin-kinazică, fosforilează STAT. Dimerii STAT ajung în nucleu și modifică transcripția genică, fără mesageri secunzi.",s:"Cale alternativă la sistemul de mesageri secunzi • Legarea ligandului la R activează JAK (activitate tirozin-kinazică) • JAK – fosforilează reziduurile de tirozină de la STAT • Dimerii STAT – se acumulează în nucleu și modifică transcripția genică"},
-{c:4,p:151,q:"Receptorii cuplați cu proteinele G (GPCR) sunt:",o:["Proteine single-pass cu activitate tirozin-kinazică","Proteine multi-pass cu 7 pasaje transmembranare, fără activitate catalitică intrinsecă","Canale ionice cu 4 subunități","Receptori nucleari cu degete de zinc"],a:1,e:"GPCR au 7 pasaje transmembranare și nu au activitate enzimatică intrinsecă. Proteina G are 3 subunități: α, β și γ.",s:"Proteine multi-pass – 7 pasaje transmembranare • Gαs, Gαq, Gαi • Nu au activitate enzimatică intrinsecă • Nu au activitate catalitică • Structura: 3 subunități polipeptidice: α, β, γ"},
-{c:4,p:153,q:"Proteina Gqα activează ca efector:",o:["Adenilat-ciclaza, cu creșterea cAMP","Fosfolipaza C, cu creșterea IP3 și DAG","Canale de K⁺, cu scăderea cAMP","Guanilat-ciclaza, cu creșterea cGMP"],a:1,e:"După tabelul din curs: Gqα → fosfolipaza C → IP3 și DAG crescute. Gsα crește cAMP prin AC, iar Giα scade cAMP și deschide canale de K⁺.",s:"Gsα – β-adrenergici, receptori pentru glucagon, ACTH, serotonină, vasopresină – AC – cAMP crescut • Gqα – α2-adrenergici – Fosfolipaza C – IP3, DAG crescut • Giα – Receptorul muscarinic Ach – AC, Canale K⁺ – cAMP scăzut"},
-{c:4,p:163,q:"În amplificarea semnalului prin GPCR, legarea unei singure molecule de ligand poate activa aproximativ:",o:["1 proteină G","10 proteine G, iar fiecare AC activată generează ~100 cAMP","100 proteine G și ~10 cAMP","1000 proteine G"],a:1,e:"La primul nivel de amplificare un ligand activează aproximativ 10 proteine G. La al doilea nivel o singură AC transformă aproximativ 100 ATP în cAMP.",s:"Primul nivel de amplificare – Legarea unei singure molecule ligand pe receptor poate activa mai multe proteine G (~ 10 proteine G) • Al doilea nivel de amplificare – O singură moleculă de AC activată transformă mai multe ATP în AMPc (~ 100 cAMP)"},
-{c:4,p:167,q:"În desensibilizarea GPCR, după fosforilarea receptorului de către GRK, se leagă o proteină care inhibă cuplarea cu alte proteine G. Aceasta este:",o:["Calmodulina","Arestina","Clatrina","Profilina"],a:1,e:"Arestina se leagă de GPCR fosforilat de GRK și blochează cuplarea cu proteinele G. Ea leagă apoi și clatrina, inițiind internalizarea receptorului.",s:"legarea unei proteine – arestină – inhibă abilitatea receptorilor de a se lega de alte proteine G … Arestina (cuplată de GPCR fosforilați) – leagă moleculele de clatrină • Interacțiunea – inițiază internalizarea GPCR"},
-{c:4,p:169,q:"Toxina holerică produce diaree severă deoarece:",o:["Activează activitatea GTP-azică a subunității Gα","Inhibă activitatea GTP-azică a subunității Gα, iar AC rămâne activă și sintetizează continuu AMPc","Blochează receptorii β-adrenergici","Inhibă adenilat-ciclaza"],a:1,e:"Toxina modifică subunitatea Gα și îi inhibă activitatea GTP-azică. Gα rămâne activă, AC produce continuu AMPc și apar secreție masivă de fluide intestinale și deshidratare.",s:"Toxina holerică … modifică subunitățile Gα – inhibă activitatea sa GTP-azică (celulele epiteliului intestinal) • moleculele AC rămân în stare activă – sintetizează AMPc • secreție în cantități mari – fluide intestinale … deshidratare"},
-{c:4,p:171,q:"În etapa intracitoplasmatică a căii fosfolipazei C, IP3 acționează prin:",o:["Activarea PKC","Activarea canalelor de Ca²⁺ dependente de ligand din RE","Clivarea la acid arahidonic","Fosforilarea STAT"],a:1,e:"IP3 deschide canalele de Ca²⁺ dependente de ligand din RE. DAG activează PKC și poate fi clivat la acid arahidonic.",s:"IP3 – activează canalele Ca²⁺ dependente de ligand (RE) – feedback pozitiv (Ca²⁺ – mesager secund) • DAG – activează PKC (protein kinaza C – dependentă de Ca²⁺) • Poate fi clivat la acid arahidonic"},
-{c:4,p:174,q:"Receptorii pentru hormonii steroizi sunt dimeri de proteine cu zinc prezenți în nucleu. Excepție face receptorul pentru:",o:["Estradiol","Aldosteron","Glucocorticoizi, aflat în citoplasmă până la cuplarea ligandului","Testosteron"],a:2,e:"Receptorul glucocorticoizilor se află în citoplasmă până la legarea ligandului și abia apoi migrează în nucleu. Ceilalți receptori steroidieni sunt nucleari.",s:"Receptorii: dimeri de proteine cu zinc prezente în nucleu • excepție: R glucocorticoizi – citoplasmă până în momentul cuplării ligandului"},
-// ===== CAPITOLUL 5 =====
-{c:5,p:179,q:"β-actina (2 tipuri) se găsește în:",o:["Mușchiul scheletic striat","Mușchiul cardiac","Celulele nemusculare","Mușchiul neted intestinal"],a:2,e:"Cele 2 tipuri de β-actină sunt specifice celulelor nemusculare. α-actina (3 izoforme) este în mușchiul scheletic, cardiac și neted, iar γ-actina în mușchiul neted intestinal.",s:"6 tipuri moleculare de actină: 3 izoforme de α actină – m. scheletic striat, m. cardiac, m. neted • 1 izoformă de γ actină – m. neted intestinal • 2 tipuri de β actină – cel. nemusculare"},
-{c:5,p:180,q:"La capătul (+) al filamentului de actină:",o:["Pleacă monomerii de actină G","Se atașează monomerii de actină G","Se fixează faloidina","Se atașează tubulina"],a:1,e:"Filamentele de actină sunt polarizate: monomerii G se atașează la capătul (+) și pleacă de la capătul (−).",s:"Filamentele de actină prezintă polaritate: un capăt (+) unde se atașează monomeri de actină G • un capăt (−) de unde pleacă monomerii de actină G"},
-{c:5,p:182,q:"Profilina, care are situs de cuplare pe actina globulară, este o proteină care:",o:["Stimulează polimerizarea actinei","Inhibă polimerizarea actinei","Leagă Ca²⁺ în troponină","Este motorul molecular al actinei"],a:1,e:"Pe actina G există situsuri pentru profilină, care inhibă polimerizarea, pentru Ca²⁺ și Mg²⁺, pentru ATP și pentru capetele de miozină.",s:"Situsuri de cuplare pentru: profilină (proteină care inhibă polimerizarea) • ionii Ca, Mg – controlează polimerizarea • ATP (pentru polimerizare) • capetele de miozină"},
-{c:5,p:183,q:"Faza I a polimerizării actinei (faza de lag) constă în:",o:["Elongarea rapidă prin adiția de monomeri la ambele capete","Agregarea lentă a monomerilor în oligomeri scurți, instabili – centre de nucleere","Starea de echilibru între polimerizare și depolimerizare","Hidroliza GTP de către subunitatea β"],a:1,e:"Faza I (lag) este nuclearea: monomerii se agregă lent în oligomeri instabili. Urmează faza II, de elongare rapidă, și faza III, de echilibru (steady-state).",s:"Faza I (faza de lag) • agregare lentă a monomerilor de actină G • formează oligomeri scurți și instabili – centre de nucleere • Faza II – fază rapidă de elongare … • Faza III – faza de echilibru (steady-state)"},
-{c:5,p:184,q:"Citocalazina, alcaloid fungic, acționează asupra actinei prin:",o:["Stabilizarea actinei F împotriva depolimerizării","Fixarea la capătul (+) al actinei F, blocând adiția monomerilor și depolimerizând filamentele","Legarea de tubulină","Activarea profilinei"],a:1,e:"Citocalazina se fixează la capătul (+), blochează adiția de monomeri și duce la dispariția citoscheletului actinic, deci la inhibarea mișcărilor celulare. Faloidina, dimpotrivă, stabilizează actina F.",s:"Citocalazina (alcaloid fungic) • depolimerizează filamentele de actină – prin fixarea la capătul (+) al actinei F • blochează adiția ulterioară a monomerilor … • Faloidina stabilizează actina F împotriva depolimerizării"},
-{c:5,p:185,q:"În sistemul actină–miozină, conform cursului:",o:["Actina este motorul, miozina suportul, GTP-ul combustibilul","Miozinele sunt motorul, filamentele de actină suportul, ATP-ul combustibilul","Tropomiozina este motorul, actina suportul","Miozina este suportul pe care se deplasează actina"],a:1,e:"Miozina este motorul, actina este suportul pe care se deplasează miozina, iar ATP-ul este combustibilul.",s:"Miozinele – motorul • Filamentele de actină – suportul pe care se deplasează miozinele • ATP-ul – combustibilul necesar deplasării"},
-{c:5,p:186,q:"Tropomiozina (Tm):",o:["Are 40 nm și 7 situsuri de legare, cuplând 7 monomeri de actină","Leagă Ca²⁺ și controlează poziția troponinei","Are 24 nm și 13 protofilamente","Este o proteină motorie spre capătul (+)"],a:0,e:"Tropomiozina are 40 nm, subunitățile ei se leagă cap la coadă formând un lanț continuu de-a lungul actinei, și are 7 situsuri care cuplează 7 monomeri de actină. Ca²⁺ este legat de TN-C.",s:"Tropomiozina (Tm) • 40 nm • subunitățile – se leagă cap la coadă • formează un lanț continuu de-a lungul filamentului de actină • Tm – 7 situsuri de legare la actină – cuplează 7 monomeri actinici"},
-{c:5,p:186,q:"Subunitatea troponinei care leagă Ca²⁺ și controlează poziția tropomiozinei pe filamentul de actină este:",o:["TN-T","TN-I","TN-C","Tropomodulina"],a:2,e:"TN-C leagă Ca²⁺. TN-T leagă TN-I și TN-C de tropomiozină, iar TN-I leagă actina.",s:"TN-T – legarea TN-I şi TN-C la Tm • TN-I leagă actina la fel ca şi TN-T • TN-C leagă Ca²⁺ şi controlează poziţia tropomiozinei pe filamentul de actină"},
-{c:5,p:188,q:"Rigor mortis (rigiditatea cadaverică) corespunde stării în care:",o:["Situsul de cuplare al ATP de pe miozină este gol, iar miozina este cuplată strâns pe actină","ATP-ul este hidrolizat continuu","Ca²⁺ este pompat înapoi în reticulul sarcoplasmic","Tropomiozina blochează complet situsurile de pe actină"],a:0,e:"Fără ATP, situsul de pe miozină rămâne gol și toate capetele de miozină rămân cuplate la actină, ceea ce produce rigiditatea.",s:"În faza inițială, situsul de cuplare al ATP de pe miozină este gol – miozina este cuplată strâns pe actină • corespunde rigor mortis (rigiditate cadaverică) • mușchiul este deprivat de ATP (moarte)"},
-{c:5,p:190,q:"În celulele musculare, invaginațiile digitiforme ale plasmalemei care ajung în vecinătatea reticulului sarcoplasmatic formează:",o:["Triade","Desmozomi","Caveole","Joncțiuni GAP"],a:0,e:"La nivelul triadelor semnalul de depolarizare ajunge rapid la reticulul sarcoplasmatic, care eliberează Ca²⁺ în citosol și declanșează contracția.",s:"invaginații digitiforme ale plasmalemei care ajung în vecinătatea reticulului sarcoplasmatic – triade • semnalul de depolarizare ajunge rapid … la nivelul unei triade unde are loc stimularea SR – eliberarea de Ca²⁺ în citosol"},
-{c:5,p:193,q:"Referitor la legarea GTP de tubulină:",o:["Subunitatea α leagă GTP ireversibil, iar subunitatea β leagă și hidrolizează GTP","Subunitatea β leagă GTP ireversibil, iar α îl hidrolizează","Ambele subunități hidrolizează ATP","Polimerizarea microtubulilor nu necesită nucleotide"],a:0,e:"Polimerizarea microtubulilor necesită GTP. Subunitatea α îl leagă ireversibil, iar β îl leagă și îl hidrolizează.",s:"Polimerizarea necesită GTP • subunitatea α leagă GTP ireversibil • subunitatea β leagă și hidrolizează GTP"},
-{c:5,p:195,q:"Într-un dublet de microtubi, microtubulul B este format din:",o:["13 protofilamente","10 protofilamente, care fuzionează cu peretele tubului A","9 protofilamente","24 de protofilamente"],a:1,e:"Microtubulul A este complet, cu 13 protofilamente. Microtubulul B are doar 10 protofilamente și se închide prin fuziune cu peretele tubului A.",s:"Dublet de microtubi: microtubul A este complet – 13 protofilamente • microtubul B constă – 10 protofilamente care formează un tub prin fuzionarea cu peretele tubului A"},
-{c:5,p:195,q:"Protofilamentele organizate în structuri de tip triplet se întâlnesc în:",o:["Cilii vibratili","Flageli","Centrioli","Microvili"],a:2,e:"Tripletele de microtubi formează centriolii, iar dubletele se găsesc în cili și flageli. Microvilii conțin filamente de actină.",s:"Protofilamentele – asociază în structuri de tip: dublet – cilii vibratili, flageli • triplet – centriolii"},
-{c:5,p:197,q:"Kinezina este o proteină motorie asociată microtubulilor care se deplasează:",o:["Către capătul (+)","Către capătul (−)","Numai pe filamente de actină","Bidirecțional, fără consum de energie"],a:0,e:"Kinezina se deplasează spre capătul (+), iar dineina spre capătul (−).",s:"kinezina – deplasare către capătul (+) • dineina – deplasare către capătul (−)"},
-{c:5,p:198,q:"La nivelul MTOC (centrozomului), microtubulii se prezintă cu:",o:["Capătul (+), ceea ce permite creșterea spre nucleu","Capătul (−), ceea ce le permite creșterea radiară spre plasmalemă","Ambele capete libere","Capătul (+) legat de centrioli prin dineină"],a:1,e:"MTOC este suportul de nucleere: microtubulii sunt ancorați acolo cu capătul (−) și cresc radiar, cu capătul (+), spre plasmalemă.",s:"la nivelul MTOC, microtubii se prezintă cu capătul (−), ceea ce le permite creşterea radiară către plasmalemă • rolul major al MTOC – suport de nucleere pentru majoritatea microtubilor"},
-{c:5,p:201,q:"Diametrul filamentelor intermediare este de aproximativ:",o:["7 nm","10 nm","24 nm","40 nm"],a:1,e:"Filamentele intermediare au aproximativ 10 nm, adică un diametru intermediar între microfilamente (circa 7 nm) și microtubuli (24 nm).",s:"Diametrul (~ 10 nm) este intermediar între microfilamente (cca 7 nm) – microtubi (24 nm)"},
-{c:5,p:202,q:"Filamentele intermediare se caracterizează prin:",o:["Polimerizare dependentă de GTP","Polimerizare dependentă de ATP","Stabilitate extremă și polimerizare independentă de ATP/GTP","Instabilitate dinamică"],a:2,e:"Filamentele intermediare sunt extrem de stabile, alcătuite din structuri α-helicale. Nu pot cupla nucleotide, deci polimerizarea lor nu depinde de ATP sau GTP.",s:"extrem de stabile • structuri fibrilare α-helicale care vor asambla filamente • nu pot cupla nucleotide – polimerizarea independentă de ATP / GTP"},
-{c:5,p:204,q:"Desmina, filament intermediar de tip III, se exprimă în:",o:["Celulele epiteliale","Celulele musculare","Celulele gliale","Neuronii periferici"],a:1,e:"Desmina este specifică celulelor musculare. Keratinele sunt epiteliale, proteina acidă fibrilară glială este în celulele gliale, iar periferina în neuronii periferici.",s:"III – Vimentina – Fibroblaste, leucocite … • Desmina 53 – Celule musculare • Proteine acide fibrilare gliale 51 – Celule gliale • Periferina 57 – Neuroni periferici"},
-{c:5,p:205,q:"Epidermoliza buloasă este o boală genetică determinată de mutații ale genelor care codifică:",o:["Laminine nucleare","Filamentele de keratină","Desmina","Neurofilamentele"],a:1,e:"Mutațiile genelor keratinei produc vezicule (blistere) dureroase ale pielii și mucoaselor, chiar la traumatisme sau frecări minore.",s:"EPIDERMOLIZA BULOASĂ • boală genetică • mutații la nivelul genelor care codifică formarea filamentelor de keratină • formarea de vezicule – pielii și a membranelor mucoase"},
-{c:5,p:206,q:"Progeria (sindromul Hutchinson–Gilford) este cauzată de mutații ale genelor care codifică:",o:["Keratinele","Lamininele nucleare","Vimentina","Tubulina"],a:1,e:"Progeria este o boală genetică foarte rară, cu accelerarea simptomelor de îmbătrânire, cauzată de mutații ale lamininelor nucleare (filamente intermediare de tip V).",s:"PROGERIA – Hutchinson – Gilford syndrome • boală genetică • mutații la nivelul genelor care codifică lamininele nucleare • boală foarte rară – accelerarea peste măsură a unor simptome ale bătrâneții"}
+// Format: r = regiune, c = categorie, q = întrebare, o = [RĂSPUNS CORECT, distractor x4], e = explicație.
+// Variantele sunt amestecate determinist la încărcare (literele rămân aceleași la fiecare reîncărcare).
+const QUESTIONS = [
+// ======================= BAZIN (27) =======================
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul iliopsoas se inseră comun pe:",
+ o:["Trohanterul mic","Trohanterul mare","Tuberozitatea gluteală","Fosa trohanterică","Linia pectineală a femurului"],
+ e:"Psoasul mare și iliacul au un tendon terminal comun care se prinde pe trohanterul mic al femurului."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchiul iliopsoas este inervat de:",
+ o:["Ramuri din plexul lombar și din nervul femural","Nervul gluteu superior","Nervul obturator","Nervul ischiadic","Nervul pudend"],
+ e:"Psoasul primește ramuri directe din plexul lombar, iar iliacul ramuri din nervul femural."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mare își are originea pe:",
+ o:["Fosa iliacă externă înapoia liniei gluteale posterioare, sacru, coccis și ligamentul sacrotuberal","Fosa iliacă externă între liniile gluteale anterioară și posterioară","Fosa iliacă externă între liniile gluteale anterioară și inferioară","Fața anterioară a sacrului, în jurul găurilor sacrate 2–4","Spina iliacă antero-superioară"],
+ e:"Gluteul mare pleacă din porțiunea fosei iliace externe situată înapoia liniei gluteale posterioare, de pe fața posterioară a sacrului și coccisului și de pe ligamentul sacrotuberal."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mare se inseră pe:",
+ o:["Tuberozitatea gluteală a femurului și tractul iliotibial","Trohanterul mic","Fața laterală a trohanterului mare","Fosa trohanterică","Linia pectineală a femurului"],
+ e:"Fasciculele profunde se prind pe tuberozitatea gluteală, iar cele superficiale se continuă cu tractul iliotibial."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchiul gluteu mare este inervat de:",
+ o:["Nervul gluteu inferior","Nervul gluteu superior","Nervul obturator","Nervul femural","Nervul peronier comun"],
+ e:"Gluteul mare este singurul mușchi inervat de nervul gluteu inferior."},
+{r:"Bazin", c:"Acțiune",
+ q:"Acțiunea principală a mușchiului gluteu mare este:",
+ o:["Extensia coapsei pe bazin","Flexia coapsei pe bazin","Rotația internă a coapsei","Flexia gambei pe coapsă","Adducția pură a coapsei"],
+ e:"Gluteul mare este un puternic extensor al coapsei; face parte din lanțul de tripla extensie (șold, genunchi, gleznă) folosit la ridicarea din șezut, urcatul scărilor, alergare."},
+{r:"Bazin", c:"Acțiune",
+ q:"În privința fasciculelor gluteului mare, este adevărat că:",
+ o:["Porțiunea superioară este abductoare, iar cea inferioară adductoare","Porțiunea superioară este adductoare, iar cea inferioară abductoare","Toate fasciculele sunt rotatoare interne","Toate fasciculele sunt flexoare ale coapsei","Porțiunea inferioară este flexoare a gambei"],
+ e:"Fasciculele situate deasupra axului articulației șoldului abduc coapsa, iar cele situate dedesubt o adduc."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mijlociu își are originea pe fosa iliacă externă:",
+ o:["Între liniile gluteale anterioară și posterioară","Înapoia liniei gluteale posterioare","Între liniile gluteale anterioară și inferioară","Sub linia gluteală inferioară","Pe spina iliacă antero-inferioară"],
+ e:"Gluteul mijlociu ocupă câmpul dintre linia gluteală anterioară și cea posterioară."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mijlociu se inseră pe:",
+ o:["Fața laterală a trohanterului mare","Marginea superioară a trohanterului mare","Fața medială a trohanterului mare","Trohanterul mic","Tuberozitatea gluteală"],
+ e:"Tendonul gluteului mijlociu se prinde pe fața laterală a trohanterului mare."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mic își are originea pe fosa iliacă externă:",
+ o:["Între liniile gluteale anterioară și inferioară","Între liniile gluteale anterioară și posterioară","Înapoia liniei gluteale posterioare","Pe fața anterioară a sacrului","Pe spina ischiadică"],
+ e:"Gluteul mic se află sub gluteul mijlociu, în câmpul dintre linia gluteală anterioară și cea inferioară; se inseră tot pe trohanterul mare."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchii gluteu mijlociu și gluteu mic sunt inervați de:",
+ o:["Nervul gluteu superior","Nervul gluteu inferior","Nervul obturator","Nervul femural","Ramuri directe din plexul lombar"],
+ e:"Ambii mușchi sunt inervați de nervul gluteu superior (care inervează și tensorul fasciei lata)."},
+{r:"Bazin", c:"Acțiune",
+ q:"Fasciculele anterioare ale gluteului mijlociu și gluteului mic realizează:",
+ o:["Flexia și rotația internă a coapsei","Extensia și rotația externă a coapsei","Adducția coapsei","Flexia gambei pe coapsă","Numai rotația externă a coapsei"],
+ e:"Fasciculele anterioare: flexie + rotație internă; cele posterioare: extensie + rotație externă; cele mijlocii: abducție."},
+{r:"Bazin", c:"Acțiune",
+ q:"Paralizia gluteului mijlociu și a gluteului mic determină:",
+ o:["Semnul Trendelenburg (căderea bazinului de partea opusă în sprijin unipodal)","Mers stepat","Imposibilitatea extensiei gambei","Picior plat","Semnul Lasègue"],
+ e:"Mușchii abductori nu mai pot stabiliza bazinul în sprijin unipodal → semnul Trendelenburg; în paralizia bilaterală apare mersul legănat „de rață”."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul tensor al fasciei lata își are originea pe:",
+ o:["Spina iliacă antero-superioară","Spina iliacă antero-inferioară","Tuberozitatea ischiadică","Creasta pectineală","Fața anterioară a sacrului"],
+ e:"Tensorul fasciei lata pleacă de pe spina iliacă antero-superioară (și porțiunea vecină a buzei externe a crestei iliace)."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul tensor al fasciei lata se termină pe:",
+ o:["Tractul iliotibial","Capul fibulei","Tuberozitatea tibiei","Condilul medial al tibiei","Trohanterul mare"],
+ e:"Corpul muscular se continuă cu tractul iliotibial al fasciei lata."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchiul tensor al fasciei lata este inervat de:",
+ o:["Nervul gluteu superior","Nervul gluteu inferior","Nervul femural","Nervul obturator","Nervul peronier comun"],
+ e:"Tensorul fasciei lata este inervat de nervul gluteu superior."},
+{r:"Bazin", c:"Acțiune",
+ q:"Mușchiul tensor al fasciei lata este:",
+ o:["Flexor și abductor al coapsei; fixează genunchiul în extensie","Extensor și adductor al coapsei","Rotator extern pur al coapsei","Flexor al gambei pe coapsă","Extensor al coapsei și flexor al gambei"],
+ e:"Prin tractul iliotibial, tensorul fasciei lata flectează și abduce coapsa și menține genunchiul în extensie."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul piriform își are originea pe:",
+ o:["Fața anterioară a sacrului, în jurul găurilor sacrate pelviene 2–4","Fața posterioară a sacrului","Fața medială a membranei obturatoare","Tuberozitatea ischiadică","Spina ischiadică"],
+ e:"Piriformul pleacă de pe fața pelviană a sacrului, de o parte și de alta a găurilor sacrate 2–4."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul piriform părăsește bazinul prin:",
+ o:["Marea scobitură sciatică","Mica scobitură sciatică","Gaura obturată","Lacuna musculară","Canalul inghinal"],
+ e:"Piriformul iese din bazin prin marea scobitură sciatică, pe care o împarte în spațiile supra- și infrapiriform."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul piriform se inseră pe:",
+ o:["Marginea superioară a trohanterului mare","Fața laterală a trohanterului mare","Trohanterul mic","Tuberozitatea gluteală","Linia intertrohanteriană"],
+ e:"Tendonul piriformului se prinde pe marginea superioară a trohanterului mare."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchiul piriform este inervat de:",
+ o:["O ramură proprie din plexul sacrat","Nervul gluteu inferior","Nervul obturator","Nervul femural","Nervul pudend"],
+ e:"Piriformul primește un nerv propriu, ramură colaterală a plexului sacrat."},
+{r:"Bazin", c:"Acțiune",
+ q:"Acțiunea mușchiului piriform asupra coapsei este:",
+ o:["Rotator extern, abductor și extensor","Rotator intern și flexor","Adductor și flexor","Exclusiv flexor","Rotator intern și adductor"],
+ e:"Piriformul este rotator lateral (extern), abductor și extensor al coapsei."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul obturator intern își are originea pe:",
+ o:["Fața medială a membranei obturatoare și marginea osoasă a găurii obturate","Fața externă a membranei obturatoare","Fața anterioară a sacrului","Tuberozitatea ischiadică","Ramura superioară a pubelui, creasta pectineală"],
+ e:"Obturatorul intern ia naștere din interiorul bazinului: fața medială (endopelvină) a membranei obturatoare și conturul osos al găurii obturate."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul obturator intern iese din bazin:",
+ o:["Prin mica scobitură sciatică, reflectându-se aproape în unghi drept","Prin marea scobitură sciatică, deasupra piriformului","Prin canalul obturator","Prin lacuna musculară, alături de iliopsoas","Prin marea scobitură sciatică, sub piriform"],
+ e:"Tendonul se reflectă pe mica scobitură sciatică (care funcționează ca un scripete) și se îndreaptă spre trohanterul mare."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul obturator intern se inseră pe:",
+ o:["Fața medială a trohanterului mare","Trohanterul mic","Fața laterală a trohanterului mare","Tuberozitatea gluteală","Linia aspră"],
+ e:"Tendonul obturatorului intern se prinde pe fața medială a trohanterului mare."},
+{r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchii gemeni (superior și inferior) se termină:",
+ o:["Pe tendonul obturatorului intern","Pe trohanterul mic","Pe tendonul piriformului","Pe tuberozitatea gluteală","Pe tractul iliotibial"],
+ e:"Cei doi gemeni încadrează tendonul obturatorului intern și se prind pe el, împreună cu care ajung pe trohanterul mare."},
+{r:"Bazin", c:"Inervație",
+ q:"Mușchiul obturator extern este inervat de:",
+ o:["Nervul obturator","Nervul gluteu superior","Nervul gluteu inferior","O ramură proprie din plexul sacrat","Nervul femural"],
+ e:"Obturatorul extern (rotator extern al coapsei) este inervat de nervul obturator, spre deosebire de ceilalți pelvitrohanterieni mici, inervați din plexul sacrat."},
+
+// ======================= COAPSĂ (37) =======================
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul drept femural își are originea pe:",
+ o:["Spina iliacă antero-inferioară (tendon direct) și marginea superioară a acetabulului (tendon reflectat)","Spina iliacă antero-superioară","Tuberozitatea ischiadică","Linia intertrohanteriană","Creasta pectineală"],
+ e:"Dreptul femural are două tendoane de origine: direct (SIAI) și reflectat (deasupra acetabulului, pe sprânceana cotiloidiană)."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul vast intermediar își are originea pe:",
+ o:["Cele 2/3 superioare ale fețelor anterioară și laterală ale femurului","Buza medială a liniei aspre","Linia intertrohanteriană","Spina iliacă antero-inferioară","Treimea inferioară a feței posterioare a femurului"],
+ e:"Vastul intermediar acoperă cele două treimi superioare ale feței anterioare și laterale a diafizei femurale."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Mușchiul articular al genunchiului:",
+ o:["Se prinde pe bursa suprapatelară și împiedică prinderea ei în articulație în timpul extensiei","Este un flexor al gambei","Se inseră pe tuberozitatea tibiei","Este un rotator intern al gambei","Se prinde pe ligamentul popliteu oblic"],
+ e:"Fasciculele profunde ale vastului intermediar (mușchiul articular al genunchiului) trag în sus bursa suprapatelară în timpul extensiei, împiedicând ciupirea ei."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul cvadriceps femural se inseră, prin ligamentul patelar, pe:",
+ o:["Tuberozitatea tibiei","Capul fibulei","Condilul medial al tibiei","Fața medială a tibiei","Tuberculul lui Gerdy exclusiv"],
+ e:"Tendonul cvadricipital cuprinde patela și se continuă cu ligamentul patelar până pe tuberozitatea tibiei."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchiul cvadriceps femural este inervat de:",
+ o:["Nervul femural","Nervul obturator","Nervul ischiadic","Nervul tibial","Nervul gluteu inferior"],
+ e:"Toate cele patru capete ale cvadricepsului sunt inervate de nervul femural."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Singurul cap al cvadricepsului care acționează și asupra articulației șoldului este:",
+ o:["Dreptul femural","Vastul medial","Vastul lateral","Vastul intermediar","Mușchiul articular al genunchiului"],
+ e:"Dreptul femural este biarticular: flectează coapsa și extinde gamba; vaștii acționează doar pe genunchi."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Conform cursului Papilian, cel mai puternic flexor al coapsei, depășind chiar iliopsoasul, este:",
+ o:["Dreptul femural","Croitorul","Pectineul","Tensorul fasciei lata","Adductorul lung"],
+ e:"Papilian subliniază că dreptul femural este cel mai puternic flexor al coapsei, întrecând în această acțiune iliopsoasul."},
+{r:"Coapsă", c:"Inervație",
+ q:"Centrul reflexului patelar (rotulian) se află la nivelul segmentelor medulare:",
+ o:["L2–L4","S1–S2","L5–S1","T12–L1","S2–S4"],
+ e:"Percuția ligamentului patelar → extensia gambei prin cvadriceps; arcul reflex trece prin nervul femural și segmentele L2–L4."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Pe lângă cvadriceps, la extensia gambei participă secundar:",
+ o:["Tensorul fasciei lata","Croitorul","Gracilisul","Popliteul","Bicepsul femural"],
+ e:"Extensia gambei este realizată de cvadriceps și, secundar, de tensorul fasciei lata (prin tractul iliotibial)."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul croitor își are originea pe:",
+ o:["Spina iliacă antero-superioară","Spina iliacă antero-inferioară","Tuberculul pubic","Tuberozitatea ischiadică","Ramura inferioară a pubelui"],
+ e:"Croitorul pleacă de pe spina iliacă antero-superioară și coboară oblic spre fața medială a tibiei."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchiul croitor este inervat de:",
+ o:["Nervul femural","Nervul obturator","Nervul ischiadic","Nervul gluteu superior","Nervul safen"],
+ e:"Croitorul face parte din loja anterioară a coapsei și primește ramuri din nervul femural (nervul safen este senzitiv)."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"„Laba de gâscă” (pes anserinus) de pe fața medială a tibiei este formată din tendoanele mușchilor:",
+ o:["Croitor, gracilis și semitendinos","Croitor, gracilis și semimembranos","Gracilis, semitendinos și semimembranos","Croitor, adductor mare și semitendinos","Tensorul fasciei lata, croitor și gracilis"],
+ e:"Croitorul, gracilisul și semitendinosul se prind împreună pe partea superioară a feței mediale a tibiei, formând laba de gâscă."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchii lojei mediale (adductoare) a coapsei sunt inervați în principal de:",
+ o:["Nervul obturator","Nervul femural","Nervul ischiadic","Nervul gluteu inferior","Nervul pudend"],
+ e:"Grupul adductor (pectineu, adductor lung, scurt, mare, gracilis) este inervat de nervul obturator; pectineul primește și ramuri din femural, iar adductorul mare și din ischiadic."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchiul pectineu este inervat de:",
+ o:["Nervul femural (constant) și ramura anterioară a nervului obturator","Exclusiv nervul ischiadic","Nervul gluteu superior","Nervul obturator și nervul ischiadic","Nervul genitofemural"],
+ e:"Pectineul are inervație dublă: nervul femural (constant) și ramura anterioară a nervului obturator."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul pectineu își are originea pe:",
+ o:["Creasta pectineală a pubelui","Tuberculul pubic","Ramura inferioară a pubelui","Tuberozitatea ischiadică","Spina iliacă antero-inferioară"],
+ e:"Pectineul pleacă de pe creasta pectineală (pecten ossis pubis) și coboară spre femur."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul pectineu se inseră pe:",
+ o:["Linia pectineală a femurului","Trohanterul mic","Treimea mijlocie a liniei aspre","Tuberculul adductorului","Fața medială a tibiei"],
+ e:"Pectineul se termină pe linia pectineală, care coboară de la trohanterul mic spre linia aspră."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Acțiunea principală a mușchiului pectineu este:",
+ o:["Flexia coapsei (secundar adducție)","Extensia coapsei","Abducția coapsei","Flexia gambei","Rotația internă a gambei"],
+ e:"Deși face parte din grupul adductor, pectineul este în primul rând flexor al coapsei."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor lung își are originea pe:",
+ o:["Suprafața unghiulară a pubelui, sub tuberculul pubic","Creasta pectineală","Tuberozitatea ischiadică","Ramura ischiatică","Spina iliacă antero-inferioară"],
+ e:"Adductorul lung pleacă printr-un tendon puternic de pe suprafața unghiulară a pubelui, imediat sub tuberculul pubic."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor lung se inseră pe:",
+ o:["Treimea mijlocie a liniei aspre","Treimea superioară a liniei aspre","Toată lungimea liniei aspre","Tuberculul adductorului","Linia pectineală a femurului"],
+ e:"Scurtul → 1/3 superioară, lungul → 1/3 mijlocie, marele → toată linia aspră + tuberculul adductorului."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Cel mai puternic antagonist al mușchilor gluteu mijlociu și gluteu mic este:",
+ o:["Adductorul lung","Croitorul","Dreptul femural","Semimembranosul","Piriformul"],
+ e:"Gluteul mijlociu și cel mic sunt abductori; adductorul lung este antagonistul lor cel mai puternic."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor scurt se inseră pe:",
+ o:["Treimea superioară a liniei aspre","Treimea mijlocie a liniei aspre","Tuberculul adductorului","Trohanterul mic","Fața medială a tibiei"],
+ e:"Adductorul scurt pleacă de pe suprafața unghiulară și ramura inferioară a pubelui și se termină pe treimea superioară a liniei aspre."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchii adductor lung și adductor scurt sunt inervați de:",
+ o:["Ramura anterioară a nervului obturator","Ramura posterioară (profundă) a nervului obturator și nervul ischiadic","Nervul femural","Nervul gluteu inferior","Nervul tibial"],
+ e:"Ramura anterioară a nervului obturator inervează adductorul lung, adductorul scurt, gracilisul și (parțial) pectineul."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor mare își are originea pe:",
+ o:["Tuberozitatea ischiadică și ramura ischiopubiană","Creasta pectineală","Suprafața unghiulară a pubelui, sub tuberculul pubic","Spina iliacă antero-inferioară","Fața medială a membranei obturatoare"],
+ e:"Adductorul mare pleacă de pe ramura ischiopubiană și de pe tuberozitatea ischiadică."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor mare se inseră pe:",
+ o:["Toată lungimea liniei aspre și pe tuberculul adductorului","Numai treimea superioară a liniei aspre","Linia pectineală","Trohanterul mic","Fața medială a tibiei (laba de gâscă)"],
+ e:"Fasciculele superioare și mijlocii se prind pe linia aspră, iar cele inferioare printr-un tendon pe tuberculul adductorului al epicondilului medial."},
+{r:"Coapsă", c:"Inervație",
+ q:"Mușchiul adductor mare este inervat de:",
+ o:["Nervul obturator (porțiunile superioară și mijlocie) și nervul ischiadic (porțiunea inferioară)","Exclusiv ramura anterioară a nervului obturator","Nervul femural și nervul obturator","Nervul gluteu inferior","Exclusiv nervul ischiadic"],
+ e:"Adductorul mare are inervație dublă: ramura profundă a obturatorului pentru porțiunile superioară și mijlocie și nervul ischiadic pentru porțiunea inferioară („ischiocrurală”)."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Singurul mușchi din grupul adductor care este și extensor al coapsei este:",
+ o:["Adductorul mare","Pectineul","Adductorul lung","Adductorul scurt","Gracilisul"],
+ e:"Prin porțiunea inferioară (de origine ischiadică), adductorul mare extinde coapsa; tot această porțiune o rotește intern."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul gracilis are originea și inserția:",
+ o:["Ramura inferioară a pubelui → partea superioară a feței mediale a tibiei","Tuberozitatea ischiadică → capul fibulei","Creasta pectineală → linia pectineală","Spina iliacă antero-superioară → tuberozitatea tibiei","Suprafața unghiulară a pubelui → tuberculul adductorului"],
+ e:"Gracilisul coboară de pe ramura inferioară a pubelui până pe fața medială a tibiei, unde participă la laba de gâscă."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Mușchiul gracilis este:",
+ o:["Singurul adductor biarticular: adductor al coapsei, flexor și rotator intern al gambei","Extensor al gambei","Rotator extern al gambei flectate","Exclusiv flexor al coapsei","Abductor al coapsei"],
+ e:"Trecând peste șold și genunchi, gracilisul adduce coapsa și flectează și rotește intern gamba."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Capul lung al bicepsului femural își are originea pe:",
+ o:["Tuberozitatea ischiadică, printr-un tendon comun cu semitendinosul","Jumătatea inferioară a liniei aspre","Spina ischiadică","Ramura inferioară a pubelui","Fața posterioară a sacrului"],
+ e:"Capul lung al bicepsului și semitendinosul pleacă printr-un tendon comun de pe tuberozitatea ischiadică."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Capul scurt al bicepsului femural își are originea pe:",
+ o:["Jumătatea inferioară a buzei laterale a liniei aspre","Tuberozitatea ischiadică","Trohanterul mare","Treimea superioară a liniei aspre","Condilul lateral al femurului"],
+ e:"Capul scurt este monoarticular și pleacă de pe jumătatea inferioară a liniei aspre (buza laterală)."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul biceps femural se inseră pe:",
+ o:["Capul fibulei","Fața medială a tibiei","Condilul medial al tibiei","Tuberozitatea tibiei","Ligamentul popliteu oblic"],
+ e:"Tendonul comun al celor două capete se prinde pe capul fibulei."},
+{r:"Coapsă", c:"Inervație",
+ q:"Inervația bicepsului femural este asigurată de:",
+ o:["Capul lung – nervul ischiadic (componenta tibială), capul scurt – nervul peronier comun","Ambele capete – nervul femural","Ambele capete – nervul obturator","Capul lung – nervul peronier comun, capul scurt – nervul tibial","Ambele capete – nervul gluteu inferior"],
+ e:"Capul lung primește ramura din porțiunea tibială a ischiadicului, iar capul scurt din nervul peronier comun."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Pe gamba flectată, bicepsul femural acționează ca:",
+ o:["Rotator extern al gambei","Rotator intern al gambei","Extensor al gambei","Adductor al gambei","Nu are acțiune asupra gambei"],
+ e:"Inserându-se pe capul fibulei, bicepsul femural este singurul rotator extern al gambei flectate."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul semitendinos se inseră pe:",
+ o:["Fața medială a tibiei (laba de gâscă)","Capul fibulei","Fața posterioară a condilului medial al tibiei","Ligamentul popliteu oblic","Tuberozitatea tibiei"],
+ e:"Tendonul lung al semitendinosului ajunge pe fața medială a tibiei, sub gracilis, participând la laba de gâscă."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Tendonul direct al mușchiului semimembranos se inseră pe:",
+ o:["Fața posterioară a condilului medial al tibiei","Capul fibulei","Fața medială a tibiei, în laba de gâscă","Tuberozitatea tibiei","Condilul lateral al femurului"],
+ e:"Semimembranosul are trei tendoane terminale: direct (fața posterioară a condilului medial tibial), recurent (ligamentul popliteu oblic) și orizontal (partea anterioară a condilului medial)."},
+{r:"Coapsă", c:"Origine/Inserție",
+ q:"Tendonul recurent al semimembranosului formează / se continuă cu:",
+ o:["Ligamentul popliteu oblic","Ligamentul colateral tibial","Ligamentul patelar","Tractul iliotibial","Ligamentul popliteu arcuat"],
+ e:"Tendonul recurent urcă oblic lateral pe capsula genunchiului și formează ligamentul popliteu oblic."},
+{r:"Coapsă", c:"Acțiune",
+ q:"Mușchii ischiocrurali (biceps femural, semitendinos, semimembranos) sunt:",
+ o:["Extensori ai coapsei și flexori ai gambei","Flexori ai coapsei și extensori ai gambei","Abductori ai coapsei","Exclusiv flexori ai gambei","Flexori plantari ai piciorului"],
+ e:"Fiind biarticulari (cu excepția capului scurt al bicepsului), ischiocruralii extind coapsa și flectează gamba."},
+
+// ======================= GAMBĂ (26) =======================
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul tibial anterior își are originea pe:",
+ o:["Condilul lateral și fața laterală a tibiei, membrana interosoasă și fascia crurală","Fața medială a fibulei","Capul și fața laterală a fibulei","Fața posterioară a tibiei, sub linia solearului","Condilul medial al tibiei"],
+ e:"Tibialul anterior pleacă de pe condilul lateral al tibiei, fața laterală a tibiei, membrana interosoasă și fața profundă a fasciei crurale."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul tibial anterior se inseră pe:",
+ o:["Primul cuneiform și baza metatarsianului I","Tuberozitatea navicularului","Baza metatarsianului V","Falanga distală a halucelui","Tuberozitatea calcaneului"],
+ e:"Tendonul tibialului anterior se prinde pe fața medială a primului cuneiform și pe baza metatarsianului I."},
+{r:"Gambă", c:"Acțiune",
+ q:"Mușchiul tibial anterior este:",
+ o:["Cel mai puternic flexor dorsal al piciorului și supinator-adductor","Flexor plantar și pronator","Cel mai puternic pronator al piciorului","Extensor al degetelor II–V","Flexor plantar și supinator"],
+ e:"Tibialul anterior realizează flexia dorsală (este cel mai puternic flexor dorsal) și supinația cu adducția piciorului."},
+{r:"Gambă", c:"Inervație",
+ q:"Mușchiul tibial anterior este inervat de:",
+ o:["Nervul peronier profund","Nervul peronier superficial","Nervul tibial","Nervul safen","Nervul sural"],
+ e:"Toți mușchii lojei anterioare a gambei sunt inervați de nervul peronier profund."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul extensor lung al halucelui își are originea pe:",
+ o:["Porțiunea mijlocie a feței mediale a fibulei și membrana interosoasă","Condilul lateral al tibiei","Capul fibulei","Fața posterioară a tibiei","Tuberozitatea calcaneului"],
+ e:"Extensorul lung al halucelui este situat între tibialul anterior și extensorul lung al degetelor; pleacă de pe fața medială a fibulei (porțiunea mijlocie) și membrana interosoasă."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul extensor lung al halucelui se inseră pe:",
+ o:["Baza falangei a doua (distale) a halucelui","Baza falangei întâi a halucelui","Baza metatarsianului I","Primul cuneiform","Sesamoidele halucelui"],
+ e:"Tendonul extensorului lung al halucelui se termină pe falanga a doua (distală) a halucelui."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Fiecare tendon al extensorului lung al degetelor se împarte în trei fascicule, care se inseră astfel:",
+ o:["Cel mijlociu pe falanga a doua, cele marginale pe falanga a treia","Cel mijlociu pe falanga a treia, cele marginale pe falanga a doua","Toate pe falanga întâi","Toate pe baza metatarsienelor","Cel mijlociu pe falanga întâi, cele marginale pe metatarsiene"],
+ e:"Pe degetele II–V, fasciculul mijlociu se prinde pe falanga a doua, iar cele două fascicule laterale se reunesc și se prind pe falanga a treia."},
+{r:"Gambă", c:"Acțiune",
+ q:"Extensorul lung al degetelor, pe lângă extensia degetelor II–V, realizează:",
+ o:["Flexia dorsală a piciorului cu pronație-abducție","Flexia plantară cu supinație","Flexia plantară cu pronație","Flexia dorsală cu supinație-adducție","Nu acționează asupra piciorului"],
+ e:"Extensorul lung al degetelor flectează dorsal piciorul, imprimându-i constant o mișcare de pronație și abducție."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul peronier al treilea se inseră pe:",
+ o:["Baza metatarsianului V","Tuberozitatea navicularului","Primul cuneiform","Cuboid","Falanga a treia a degetului V"],
+ e:"Peronierul al treilea (fascicul separat al extensorului lung al degetelor) se termină pe baza (fața dorsală) a metatarsianului V."},
+{r:"Gambă", c:"Inervație",
+ q:"Mușchiul peronier al treilea este inervat de:",
+ o:["Nervul peronier profund","Nervul peronier superficial","Nervul tibial","Nervul sural","Nervul plantar lateral"],
+ e:"Deși poartă numele de „peronier”, al treilea peronier aparține lojei anterioare și este inervat de nervul peronier profund."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul peronier lung își are originea pe:",
+ o:["Capul și fața laterală a fibulei, septurile intermusculare și fascia crurală","Jumătatea inferioară a feței laterale a fibulei","Fața medială a fibulei","Fața posterioară a tibiei","Condilul medial al tibiei"],
+ e:"Peronierul lung pleacă de pe capul fibulei și porțiunea superioară a feței laterale a fibulei, septurile intermusculare și fascia crurală."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Tendonul mușchiului peronier lung se inseră pe:",
+ o:["Baza metatarsianului I și primul cuneiform","Tuberozitatea metatarsianului V","Tuberozitatea navicularului","Baza falangei distale a halucelui","Tuberozitatea calcaneului"],
+ e:"Tendonul traversează oblic planta (prin șanțul cuboidului) și se prinde pe baza metatarsianului I și pe primul cuneiform."},
+{r:"Gambă", c:"Acțiune",
+ q:"Cel mai puternic pronator al piciorului este:",
+ o:["Peronierul lung","Tibialul anterior","Tibialul posterior","Tricepsul sural","Flexorul lung al degetelor"],
+ e:"Peronierul lung este cel mai puternic pronator; este și flexor plantar și susține boltele plantare."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul peronier scurt se inseră pe:",
+ o:["Tuberozitatea metatarsianului V","Baza metatarsianului I","Primul cuneiform","Tuberozitatea navicularului","Cuboid, fața plantară"],
+ e:"Peronierul scurt pleacă de pe jumătatea inferioară a feței laterale a fibulei și se termină pe tuberozitatea metatarsianului V."},
+{r:"Gambă", c:"Inervație",
+ q:"Mușchii peronier lung și peronier scurt sunt inervați de:",
+ o:["Nervul peronier superficial","Nervul peronier profund","Nervul tibial","Nervul sural","Nervul safen"],
+ e:"Loja laterală a gambei (peronierii lung și scurt) este inervată de nervul peronier superficial."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul gastrocnemian își are originea pe:",
+ o:["Fața cutanată (posterosuperioară) a condililor femurali","Capul și fața posterioară a fibulei","Linia solearului a tibiei","Tuberozitatea tibiei","Linia aspră a femurului, treimea inferioară"],
+ e:"Cele două capete ale gastrocnemianului pleacă de pe fețele cutanate ale condililor femurali medial și lateral."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Tricepsul sural se inseră, prin tendonul lui Ahile, pe:",
+ o:["Tuberozitatea calcaneului","Sustentaculum tali","Tuberozitatea navicularului","Baza metatarsianului V","Fața dorsală a calcaneului"],
+ e:"Gastrocnemianul și solearul se continuă cu tendonul calcanean (Ahile), care se prinde pe tuberozitatea calcaneului."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul solear își are originea pe:",
+ o:["Capul și fața posterioară a fibulei, linia solearului și marginea medială a tibiei și arcada tendinoasă a solearului","Fața cutanată a condililor femurali","Condilul lateral al femurului","Membrana interosoasă și fața laterală a tibiei","Fața medială a fibulei"],
+ e:"Solearul are origine pe fibulă (cap și fața posterioară), pe tibie (linia solearului și treimea mijlocie a marginii mediale) și pe arcada tendinoasă dintre cele două oase."},
+{r:"Gambă", c:"Acțiune",
+ q:"Tricepsul sural este:",
+ o:["Flexor plantar și supinator-adductor, realizând circa 4/5 din forța flexiei plantare","Flexor dorsal și pronator","Flexor plantar și pronator-abductor","Exclusiv flexor al gambei","Extensor al gambei"],
+ e:"Tricepsul sural este principalul flexor plantar (≈ 4/5 din forța totală) și imprimă piciorului supinație cu adducție."},
+{r:"Gambă", c:"Acțiune",
+ q:"Asupra articulației genunchiului, din tricepsul sural acționează:",
+ o:["Numai gastrocnemianul, ca flexor al gambei","Numai solearul, ca flexor","Ambele componente, ca extensori","Numai solearul, ca extensor","Niciuna"],
+ e:"Solearul nu trece peste genunchi; gastrocnemianul, inserat pe condilii femurali, flectează gamba."},
+{r:"Gambă", c:"Inervație",
+ q:"Tricepsul sural este inervat de:",
+ o:["Nervul tibial","Nervul peronier comun","Nervul peronier superficial","Nervul sural","Nervul plantar medial"],
+ e:"Toți mușchii lojei posterioare a gambei sunt inervați de nervul tibial."},
+{r:"Gambă", c:"Acțiune",
+ q:"Mușchiul plantar (originea pe condilul lateral al femurului) are rolul de:",
+ o:["Tensor al capsulei articulației genunchiului","Cel mai puternic flexor plantar","Pronator al piciorului","Extensor al gambei","Rotator extern al gambei"],
+ e:"Plantarul este un mușchi rudimentar, cu tendon foarte lung; acționează mai ales ca tensor al capsulei genunchiului."},
+{r:"Gambă", c:"Acțiune",
+ q:"Mușchiul popliteu (condilul lateral al femurului → fața posterioară a tibiei, deasupra liniei solearului) este:",
+ o:["Rotator intern al gambei flectate","Rotator extern al gambei flectate","Extensor al gambei","Flexor plantar al piciorului","Tensor al fasciei crurale"],
+ e:"Popliteul flectează gamba și o rotește intern (inervat de nervul tibial)."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul flexor lung al degetelor se inseră pe:",
+ o:["Baza falangei a treia (distale) a degetelor II–V","Baza falangei a doua a degetelor II–V","Baza falangei întâi a degetelor II–V","Falanga distală a halucelui","Baza metatarsienelor II–V"],
+ e:"Flexorul lung al degetelor (origine: fața posterioară a tibiei, treimea mijlocie, sub linia solearului) perforează tendoanele flexorului scurt și se prinde pe falangele distale II–V."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul tibial posterior se inseră în principal pe:",
+ o:["Tuberozitatea navicularului","Primul cuneiform și baza metatarsianului I","Tuberozitatea metatarsianului V","Tuberozitatea calcaneului","Sustentaculum tali"],
+ e:"Tibialul posterior pleacă de pe membrana interosoasă și porțiunile vecine ale tibiei și fibulei și se termină pe tuberozitatea navicularului (cu expansiuni plantare)."},
+{r:"Gambă", c:"Origine/Inserție",
+ q:"Tendonul flexorului lung al halucelui trece în plantă:",
+ o:["Pe sub sustentaculum tali","Prin șanțul cuboidului","Pe sub maleola laterală","Pe fața dorsală a navicularului","Pe sub retinaculul extensorilor"],
+ e:"Tendonul flexorului lung al halucelui alunecă în șanțul de pe fața posterioară a talusului și apoi pe sub sustentaculum tali."},
+
+// ======================= PICIOR (10) =======================
+{r:"Picior", c:"Origine/Inserție",
+ q:"Mușchiul flexor scurt al degetelor își are originea pe:",
+ o:["Tuberozitatea calcaneului și fața profundă a aponevrozei plantare","Fața plantară a cuboidului","Bazele metatarsienelor II–V","Tendonul flexorului lung al degetelor","Sustentaculum tali"],
+ e:"Flexorul scurt al degetelor pleacă de pe procesul medial al tuberozității calcaneului și de pe fața profundă a aponevrozei plantare."},
+{r:"Picior", c:"Origine/Inserție",
+ q:"Tendoanele flexorului scurt al degetelor se inseră pe:",
+ o:["Falanga a doua a degetelor II–V, fiind perforate de tendoanele flexorului lung","Falanga a treia a degetelor II–V","Falanga întâi a degetelor I–IV","Tendoanele flexorului lung al degetelor","Bazele metatarsienelor II–V"],
+ e:"Fiecare tendon se despică (este perforat de tendonul flexorului lung) și se prinde pe marginile falangei a doua."},
+{r:"Picior", c:"Inervație",
+ q:"Mușchiul flexor scurt al degetelor este inervat de:",
+ o:["Nervul plantar medial","Nervul plantar lateral, ramura profundă","Nervul peronier profund","Nervul sural","Nervul peronier superficial"],
+ e:"Flexorul scurt al degetelor face parte din loja mijlocie a plantei și este inervat de nervul plantar medial."},
+{r:"Picior", c:"Acțiune",
+ q:"Mușchiul pătrat plantar (două fascicule de pe calcaneu) se inseră pe tendonul flexorului lung al degetelor și are rolul de:",
+ o:["A corecta tracțiunea oblică a flexorului lung al degetelor","A extinde degetele","A abduce halucele","A ridica bolta transversală","A flecta dorsal piciorul"],
+ e:"Pătratul plantar trage tendonul flexorului lung înapoi, în axul piciorului, corectându-i oblicitatea."},
+{r:"Picior", c:"Origine/Inserție",
+ q:"Mușchii lombricali ai piciorului își au originea pe:",
+ o:["Tendoanele flexorului lung al degetelor (primul doar de pe tendonul pentru degetul II)","Tendoanele flexorului scurt al degetelor","Fețele metatarsienelor","Tuberozitatea calcaneului","Aponevroza plantară"],
+ e:"Cei patru lombricali pleacă de pe fețele vecine ale tendoanelor flexorului lung al degetelor; primul pleacă numai de pe tendonul destinat degetului II. Se prind pe baza falangei întâi."},
+{r:"Picior", c:"Inervație",
+ q:"Inervația mușchilor lombricali ai piciorului este:",
+ o:["Lombricalii I–II – nervul plantar medial; III–IV – nervul plantar lateral","Toți – nervul plantar medial","Toți – nervul plantar lateral","Lombricalul I – nervul plantar medial; II–IV – nervul plantar lateral","Nervul peronier profund"],
+ e:"Primii doi lombricali sunt inervați de nervul plantar medial, ultimii doi de nervul plantar lateral."},
+{r:"Picior", c:"Origine/Inserție",
+ q:"Mușchii interosoși plantari:",
+ o:["Sunt trei și pleacă de pe fața medială a metatarsienelor III–V","Sunt patru și pleacă de pe fețele vecine a câte două metatarsiene","Sunt trei și pleacă de pe fața laterală a metatarsienelor II–IV","Sunt doi și pleacă de pe metatarsienele IV–V","Sunt patru și pleacă de pe tendoanele flexorului lung"],
+ e:"Cei trei interosoși plantari sunt unipenați și pleacă de pe fața medială a metatarsienelor III, IV și V; cei patru dorsali sunt bipenați."},
+{r:"Picior", c:"Acțiune",
+ q:"Axul de referință pentru acțiunea de adducție/abducție a interosoșilor piciorului trece prin:",
+ o:["Degetul al II-lea","Degetul al III-lea","Haluce","Degetul al V-lea","Degetul al IV-lea"],
+ e:"La picior, axul trece prin degetul II (la mână – prin degetul III); interosoșii dorsali depărtează, iar cei plantari apropie degetele de acest ax."},
+{r:"Picior", c:"Origine/Inserție",
+ q:"Despre dispoziția interosoșilor piciorului, este adevărat că:",
+ o:["Degetul II primește doi interosoși dorsali, iar halucele niciun interosos","Halucele primește un interosos dorsal","Degetul II primește un interosos plantar","Degetul V primește un interosos dorsal","Degetul III nu primește niciun interosos"],
+ e:"Degetul II, fiind axul, are doi interosoși dorsali (câte unul pe fiecare parte); degetele III–V au câte un interosos plantar; degetele III și IV au și câte un interosos dorsal; halucele nu are interosoși."},
+{r:"Picior", c:"Inervație",
+ q:"Mușchii interosoși ai piciorului sunt inervați de:",
+ o:["Ramura profundă a nervului plantar lateral","Nervul plantar medial","Nervul peronier profund","Nervul tibial, prin ramuri directe","Nervul sural"],
+ e:"Toți interosoșii (plantari și dorsali), flexori ai falangei întâi, sunt inervați de ramura profundă a nervului plantar lateral."}
 ];
 
-const SHORT={0:"Toate",1:"1. Introducere",2:"2. Membrane",3:"3. Transport",4:"4. Semnalizare",5:"5. Citoschelet"};
-const LETTERS=["A","B","C","D","E"];
-const KEY="bcm_grile_2026_v1";
-(function(){const k={};Q.forEach(q=>{k[q.c]=(k[q.c]||0)+1;q.n=k[q.c];q.id=q.c+"-"+q.n;});})();
-let st={ans:{},seed:0,ch:0,filter:"all"};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s);}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
-function hash(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return (h^=h>>>16)>>>0;}
-function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function perm(n,key){const r=rng(hash(key));const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;}
-function optOrder(q){return perm(q.o.length,q.id+"|"+st.seed);}
-function inView(q){return st.ch===0||q.c===st.ch;}
-function isOk(q){return st.ans[q.id]===q.a;}
-function viewList(){
-  let list=Q.filter(inView);
-  if(st.filter==="un")list=list.filter(q=>!(q.id in st.ans));
-  else if(st.filter==="wrong")list=list.filter(q=>(q.id in st.ans)&&!isOk(q));
-  if(st.seed){const k={};list.forEach(q=>k[q.id]=rng(hash(q.id+"#"+st.seed))());list=list.slice().sort((x,y)=>k[x.id]-k[y.id]);}
-  return list;
+// ---------- logică ----------
+const LETTERS = ["A","B","C","D","E"];
+const STORE_KEY = "grile-mi-membru-inferior-v1";
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
 }
-function cardHTML(q,idx){
-  const order=optOrder(q);const done=q.id in st.ans;const chosen=st.ans[q.id];
-  let h='<div class="card" id="q-'+q.id+'" data-idx="'+idx+'"><div class="qhead"><span>#'+(idx+1)+' · Cap. '+q.c+' · întrebarea '+q.n+'/20</span><span>pag. '+q.p+'</span></div>';
-  h+='<div class="qtext">'+esc(q.q)+'</div>';
-  order.forEach((oi,pos)=>{
-    let cls="opt";
-    if(done){if(oi===q.a)cls+=" correct";else if(oi===chosen)cls+=" wrong";else cls+=" dim";}
-    h+='<button class="'+cls+'" data-id="'+q.id+'" data-o="'+oi+'"'+(done?" disabled":"")+'><span class="l">'+LETTERS[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>';
-  });
-  if(done){
-    const ok=chosen===q.a;const corrLetter=LETTERS[order.indexOf(q.a)];
-    h+='<div class="fb"><div class="verdict '+(ok?"ok":"bad")+'">'+(ok?"✅ Corect!":"❌ Greșit. Răspuns corect: "+corrLetter)+'</div>';
-    h+='<p class="exp">'+esc(q.e)+'</p>';
-    h+='<div class="quote"><div class="src">📖 Citat din curs — slide / pag. '+q.p+'</div><div class="qt">„'+esc(q.s)+'”</div></div></div>';
+function shuffled(arr, rnd) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return h+'</div>';
+  return a;
 }
-function stats(filterFn){const qs=Q.filter(filterFn);let a=0,c=0;qs.forEach(q=>{if(q.id in st.ans){a++;if(isOk(q))c++;}});return{t:qs.length,a,c};}
-function renderChips(){
-  const el=document.getElementById("chips");let h="";
-  [0,1,2,3,4,5].forEach(c=>{const s=stats(q=>c===0||q.c===c);h+='<button class="chip'+(st.ch===c?" on":"")+'" data-ch="'+c+'">'+SHORT[c]+' · '+s.c+'/'+s.t+'</button>';});
-  el.innerHTML=h;
+
+// ordinea variantelor (indici în q.o; 0 = corect), deterministă per întrebare
+QUESTIONS.forEach((q, i) => { q.id = i; q.perm = shuffled([0,1,2,3,4], mulberry32(i * 9973 + 17)); });
+
+let state = { answers: {} };
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || state; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
+
+let order = QUESTIONS.map(q => q.id);
+const list = document.getElementById("list");
+const fCat = document.getElementById("fCat"), fReg = document.getElementById("fReg"), fState = document.getElementById("fState");
+
+function escapeHtml(s) {
+  return s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
 }
-function renderScore(){
-  const s=stats(inView);const pct=s.a?Math.round(100*s.c/s.a):0;
-  document.getElementById("score").textContent="✔ "+s.c+" corecte · "+s.a+"/"+s.t+" răspunse"+(s.a?" · "+pct+"%":"");
-  document.getElementById("pbar").style.width=(s.t?100*s.a/s.t:0)+"%";
-  const sum=document.getElementById("summary");
-  if(sum){if(s.a===s.t&&s.t>0){sum.style.display="";sum.textContent="🎉 Ai terminat: "+s.c+"/"+s.t+" corecte ("+pct+"%). Alege filtrul „Greșite” ca să le reiei pe cele greșite.";}else sum.style.display="none";}
+
+function render() {
+  const cat = fCat.value, reg = fReg.value, st = fState.value;
+  list.innerHTML = "";
+  let shown = 0;
+  order.forEach((id, pos) => {
+    const q = QUESTIONS[id];
+    const ans = state.answers[id];
+    if (cat && q.c !== cat) return;
+    if (reg && q.r !== reg) return;
+    if (st === "unanswered" && ans !== undefined) return;
+    if (st === "wrong" && !(ans !== undefined && ans !== 0)) return;
+    shown++;
+    const card = document.createElement("section");
+    card.className = "q" + (ans !== undefined ? " answered" : "");
+    const correctLetter = LETTERS[q.perm.indexOf(0)];
+    let opts = "";
+    q.perm.forEach((oi, k) => {
+      let cls = "opt";
+      if (ans !== undefined) {
+        if (oi === 0) cls += " correct";
+        else if (oi === ans) cls += " wrong";
+      }
+      opts += `<button type="button" class="${cls}" data-o="${oi}" ${ans !== undefined ? "disabled" : ""}>` +
+              `<span class="l">${LETTERS[k]}.</span><span>${escapeHtml(q.o[oi])}</span></button>`;
+    });
+    const verdict = ans === undefined ? "" :
+      (ans === 0 ? `<span class="verdict ok">Corect!</span> ` :
+                   `<span class="verdict bad">Greșit.</span> Răspuns corect: <b>${correctLetter}</b>. `);
+    card.innerHTML =
+      `<div class="q-head"><span class="num">${id + 1}.</span>` +
+      `<span class="chip">${q.r}</span><span class="chip">${q.c}</span></div>` +
+      `<p class="q-text">${escapeHtml(q.q)}</p>` +
+      `<div class="opts">${opts}</div>` +
+      `<div class="expl">${verdict}${escapeHtml(q.e)}</div>`;
+    card.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+      if (state.answers[id] !== undefined) return;
+      state.answers[id] = Number(btn.dataset.o);
+      save();
+      render();
+    }));
+    list.appendChild(card);
+  });
+  if (!shown) list.innerHTML = `<p class="empty">Nicio întrebare pentru filtrele selectate.</p>`;
+  updateStats();
 }
-function render(){
-  document.getElementById("filter").value=st.filter;
-  document.getElementById("chtitle").textContent=(st.ch===0?"Toate capitolele (pag. 1–207)":"Capitolul "+st.ch+": "+CH[st.ch])+(st.seed?" · ordine amestecată":"");
-  const list=viewList();const el=document.getElementById("list");
-  if(!list.length){el.innerHTML='<div class="empty">Nicio întrebare pentru filtrul selectat.</div><div class="summary" id="summary" style="display:none"></div>';}
-  else{el.innerHTML=list.map(cardHTML).join("")+'<div class="summary" id="summary" style="display:none"></div>';}
-  renderChips();renderScore();
+
+function updateStats() {
+  const vals = Object.values(state.answers);
+  const ok = vals.filter(v => v === 0).length, bad = vals.length - ok;
+  document.getElementById("sAnswered").textContent = `${vals.length}/${QUESTIONS.length} rezolvate`;
+  document.getElementById("sOk").textContent = `✔ ${ok}`;
+  document.getElementById("sBad").textContent = `✘ ${bad}`;
+  document.getElementById("sPct").textContent = vals.length ? `Scor: ${Math.round(ok / vals.length * 100)}%` : "Scor: –";
+  document.getElementById("prog").style.width = (vals.length / QUESTIONS.length * 100) + "%";
 }
-document.getElementById("list").addEventListener("click",e=>{
-  const b=e.target.closest("button.opt");if(!b||b.disabled)return;
-  const id=b.dataset.id;if(id in st.ans)return;
-  st.ans[id]=+b.dataset.o;save();
-  const q=Q.find(x=>x.id===id);const card=document.getElementById("q-"+id);
-  const idx=+card.dataset.idx;
-  const tmp=document.createElement("div");tmp.innerHTML=cardHTML(q,idx);const nc=tmp.firstChild;card.replaceWith(nc);
-  renderChips();renderScore();
-  const fb=nc.querySelector(".fb");if(fb&&fb.getBoundingClientRect().bottom>window.innerHeight)fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+[fCat, fReg, fState].forEach(el => el.addEventListener("change", render));
+document.getElementById("bShuffle").addEventListener("click", () => {
+  order = shuffled(order, Math.random); render(); window.scrollTo({ top: 0 });
 });
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.ch=+b.dataset.ch;save();render();window.scrollTo(0,0);});
-document.getElementById("filter").addEventListener("change",e=>{st.filter=e.target.value;save();render();window.scrollTo(0,0);});
-document.getElementById("shuffle").addEventListener("click",()=>{st.seed=1+Math.floor(Math.random()*1e9);save();render();window.scrollTo(0,0);});
-document.getElementById("order").addEventListener("click",()=>{st.seed=0;save();render();window.scrollTo(0,0);});
-document.getElementById("reset").addEventListener("click",()=>{
-  const what=st.ch===0?"TOATE capitolele":"capitolul "+st.ch;
-  if(!confirm("Ștergi răspunsurile pentru "+what+"?"))return;
-  Q.filter(inView).forEach(q=>delete st.ans[q.id]);save();render();window.scrollTo(0,0);
+document.getElementById("bOrder").addEventListener("click", () => {
+  order = QUESTIONS.map(q => q.id); render(); window.scrollTo({ top: 0 });
 });
+document.getElementById("bReset").addEventListener("click", () => {
+  if (!confirm("Ștergi toate răspunsurile?")) return;
+  state = { answers: {} }; save(); render(); window.scrollTo({ top: 0 });
+});
+
 render();
 </script>
 </body>
