@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grile greșite – Mușchii membrului inferior</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --border: #d1d9e0;
+    --accent: #0969da; --ok: #1a7f37; --ok-bg: #dafbe1; --bad: #cf222e; --bad-bg: #ffebe9;
+    --chip: #eef1f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9198a1; --border: #30363d;
+      --accent: #4493f8; --ok: #3fb950; --ok-bg: #12261e; --bad: #f85149; --bad-bg: #2d1214;
+      --chip: #21262d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { padding: 24px 16px 8px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0; font-size: .95rem; }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .bar-inner { max-width: 900px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .stats { display: flex; gap: 14px; font-weight: 600; flex-wrap: wrap; }
+  .stats .ok { color: var(--ok); } .stats .bad { color: var(--bad); }
+  .progress { flex-basis: 100%; height: 6px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button.tool { font: inherit; font-size: .9rem; padding: 5px 10px; border-radius: 6px;
+         border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+  button.tool:hover { border-color: var(--accent); }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .q { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .q-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .num { font-weight: 700; color: var(--accent); margin-right: 4px; }
+  .chip { font-size: .75rem; background: var(--chip); color: var(--muted); padding: 2px 8px; border-radius: 999px; }
+  .q-text { font-weight: 600; margin: 0 0 10px; }
+  .opts { display: grid; gap: 6px; }
+  .opt { text-align: left; font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+         background: transparent; color: var(--text); cursor: pointer; display: flex; gap: 10px; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt .l { font-weight: 700; min-width: 1.2em; }
+  .opt.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+  .expl { display: none; margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--accent);
+          background: var(--chip); border-radius: 4px; font-size: .92rem; }
+  .q.answered .expl { display: block; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  footer { max-width: 900px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: .85rem; }
+  @media print {
+    .bar, footer { display: none; }
+    .q { break-inside: avoid; }
+    .expl { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Grile greșite – recapitulare</h1>
+  <p class="sub">32 întrebări pe care le-ai greșit la prima rezolvare (numerotarea este cea din setul complet) · <a href="index.html" style="color:var(--accent)">← Înapoi la toate cele 100 de grile</a></p>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="stats">
+      <span id="sAnswered">0/32 rezolvate</span>
+      <span class="ok" id="sOk">✔ 0</span>
+      <span class="bad" id="sBad">✘ 0</span>
+      <span id="sPct">Scor: –</span>
+    </div>
+    <div class="controls">
+      <select id="fCat" aria-label="Categorie">
+        <option value="">Toate categoriile</option>
+        <option>Origine/Inserție</option>
+        <option>Acțiune</option>
+        <option>Inervație</option>
+      </select>
+      <select id="fReg" aria-label="Regiune">
+        <option value="">Toate regiunile</option>
+        <option>Bazin</option>
+        <option>Coapsă</option>
+        <option>Gambă</option>
+        <option>Picior</option>
+      </select>
+      <select id="fState" aria-label="Stare">
+        <option value="">Toate întrebările</option>
+        <option value="unanswered">Nerezolvate</option>
+        <option value="wrong">Doar greșite</option>
+      </select>
+      <button class="tool" id="bShuffle" type="button">🔀 Amestecă</button>
+      <button class="tool" id="bOrder" type="button">↕ Ordine inițială</button>
+      <button class="tool" id="bReset" type="button">↺ Resetează</button>
+    </div>
+    <div class="progress"><div id="prog"></div></div>
+  </div>
+</div>
+
+<main id="list"></main>
+
+<footer>
+  Răspunsurile se salvează automat în browser (localStorage). Apasă „Resetează” pentru a începe din nou.
+</footer>
+
+<script>
+// o[0] = răspunsul corect; n = numărul grilei în setul complet.
+const QUESTIONS = [
+{n:2, r:"Bazin", c:"Inervație",
+ q:"Mușchiul iliopsoas este inervat de:",
+ o:["Ramuri din plexul lombar și din nervul femural","Nervul gluteu superior","Nervul obturator","Nervul ischiadic","Nervul pudend"],
+ e:"Psoasul primește ramuri directe din plexul lombar, iar iliacul ramuri din nervul femural."},
+{n:9, r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul gluteu mijlociu se inseră pe:",
+ o:["Fața laterală a trohanterului mare","Marginea superioară a trohanterului mare","Fața medială a trohanterului mare","Trohanterul mic","Tuberozitatea gluteală"],
+ e:"Tendonul gluteului mijlociu se prinde pe fața laterală a trohanterului mare."},
+{n:12, r:"Bazin", c:"Acțiune",
+ q:"Fasciculele anterioare ale gluteului mijlociu și gluteului mic realizează:",
+ o:["Flexia și rotația internă a coapsei","Extensia și rotația externă a coapsei","Adducția coapsei","Flexia gambei pe coapsă","Numai rotația externă a coapsei"],
+ e:"Fasciculele anterioare: flexie + rotație internă; cele posterioare: extensie + rotație externă; cele mijlocii: abducție."},
+{n:13, r:"Bazin", c:"Acțiune",
+ q:"Paralizia gluteului mijlociu și a gluteului mic determină:",
+ o:["Semnul Trendelenburg (căderea bazinului de partea opusă în sprijin unipodal)","Mers stepat","Imposibilitatea extensiei gambei","Picior plat","Semnul Lasègue"],
+ e:"Mușchii abductori nu mai pot stabiliza bazinul în sprijin unipodal → semnul Trendelenburg; în paralizia bilaterală apare mersul legănat „de rață”."},
+{n:16, r:"Bazin", c:"Inervație",
+ q:"Mușchiul tensor al fasciei lata este inervat de:",
+ o:["Nervul gluteu superior","Nervul gluteu inferior","Nervul femural","Nervul obturator","Nervul peronier comun"],
+ e:"Tensorul fasciei lata este inervat de nervul gluteu superior."},
+{n:20, r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul piriform se inseră pe:",
+ o:["Marginea superioară a trohanterului mare","Fața laterală a trohanterului mare","Trohanterul mic","Tuberozitatea gluteală","Linia intertrohanteriană"],
+ e:"Tendonul piriformului se prinde pe marginea superioară a trohanterului mare."},
+{n:24, r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul obturator intern iese din bazin:",
+ o:["Prin mica scobitură sciatică, reflectându-se aproape în unghi drept","Prin marea scobitură sciatică, deasupra piriformului","Prin canalul obturator","Prin lacuna musculară, alături de iliopsoas","Prin marea scobitură sciatică, sub piriform"],
+ e:"Tendonul se reflectă pe mica scobitură sciatică (care funcționează ca un scripete) și se îndreaptă spre trohanterul mare."},
+{n:25, r:"Bazin", c:"Origine/Inserție",
+ q:"Mușchiul obturator intern se inseră pe:",
+ o:["Fața medială a trohanterului mare","Trohanterul mic","Fața laterală a trohanterului mare","Tuberozitatea gluteală","Linia aspră"],
+ e:"Tendonul obturatorului intern se prinde pe fața medială a trohanterului mare."},
+{n:36, r:"Coapsă", c:"Acțiune",
+ q:"Pe lângă cvadriceps, la extensia gambei participă secundar:",
+ o:["Tensorul fasciei lata","Croitorul","Gracilisul","Popliteul","Bicepsul femural"],
+ e:"Extensia gambei este realizată de cvadriceps și, secundar, de tensorul fasciei lata (prin tractul iliotibial)."},
+{n:40, r:"Coapsă", c:"Inervație",
+ q:"Mușchii lojei mediale (adductoare) a coapsei sunt inervați în principal de:",
+ o:["Nervul obturator","Nervul femural","Nervul ischiadic","Nervul gluteu inferior","Nervul pudend"],
+ e:"Grupul adductor (pectineu, adductor lung, scurt, mare, gracilis) este inervat de nervul obturator; pectineul primește și ramuri din femural, iar adductorul mare și din ischiadic."},
+{n:44, r:"Coapsă", c:"Acțiune",
+ q:"Acțiunea principală a mușchiului pectineu este:",
+ o:["Flexia coapsei (secundar adducție)","Extensia coapsei","Abducția coapsei","Flexia gambei","Rotația internă a gambei"],
+ e:"Deși face parte din grupul adductor, pectineul este în primul rând flexor al coapsei."},
+{n:46, r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul adductor lung se inseră pe:",
+ o:["Treimea mijlocie a liniei aspre","Treimea superioară a liniei aspre","Toată lungimea liniei aspre","Tuberculul adductorului","Linia pectineală a femurului"],
+ e:"Scurtul → 1/3 superioară, lungul → 1/3 mijlocie, marele → toată linia aspră + tuberculul adductorului."},
+{n:49, r:"Coapsă", c:"Inervație",
+ q:"Mușchii adductor lung și adductor scurt sunt inervați de:",
+ o:["Ramura anterioară a nervului obturator","Ramura posterioară (profundă) a nervului obturator și nervul ischiadic","Nervul femural","Nervul gluteu inferior","Nervul tibial"],
+ e:"Ramura anterioară a nervului obturator inervează adductorul lung, adductorul scurt, gracilisul și (parțial) pectineul."},
+{n:53, r:"Coapsă", c:"Acțiune",
+ q:"Singurul mușchi din grupul adductor care este și extensor al coapsei este:",
+ o:["Adductorul mare","Pectineul","Adductorul lung","Adductorul scurt","Gracilisul"],
+ e:"Prin porțiunea inferioară (de origine ischiadică), adductorul mare extinde coapsa; tot această porțiune o rotește intern."},
+{n:54, r:"Coapsă", c:"Origine/Inserție",
+ q:"Mușchiul gracilis are originea și inserția:",
+ o:["Ramura inferioară a pubelui → partea superioară a feței mediale a tibiei","Tuberozitatea ischiadică → capul fibulei","Creasta pectineală → linia pectineală","Spina iliacă antero-superioară → tuberozitatea tibiei","Suprafața unghiulară a pubelui → tuberculul adductorului"],
+ e:"Gracilisul coboară de pe ramura inferioară a pubelui până pe fața medială a tibiei, unde participă la laba de gâscă."},
+{n:68, r:"Gambă", c:"Inervație",
+ q:"Mușchiul tibial anterior este inervat de:",
+ o:["Nervul peronier profund","Nervul peronier superficial","Nervul tibial","Nervul safen","Nervul sural"],
+ e:"Toți mușchii lojei anterioare a gambei sunt inervați de nervul peronier profund."},
+{n:71, r:"Gambă", c:"Origine/Inserție",
+ q:"Fiecare tendon al extensorului lung al degetelor se împarte în trei fascicule, care se inseră astfel:",
+ o:["Cel mijlociu pe falanga a doua, cele marginale pe falanga a treia","Cel mijlociu pe falanga a treia, cele marginale pe falanga a doua","Toate pe falanga întâi","Toate pe baza metatarsienelor","Cel mijlociu pe falanga întâi, cele marginale pe metatarsiene"],
+ e:"Pe degetele II–V, fasciculul mijlociu se prinde pe falanga a doua, iar cele două fascicule laterale se reunesc și se prind pe falanga a treia."},
+{n:72, r:"Gambă", c:"Acțiune",
+ q:"Extensorul lung al degetelor, pe lângă extensia degetelor II–V, realizează:",
+ o:["Flexia dorsală a piciorului cu pronație-abducție","Flexia plantară cu supinație","Flexia plantară cu pronație","Flexia dorsală cu supinație-adducție","Nu acționează asupra piciorului"],
+ e:"Extensorul lung al degetelor flectează dorsal piciorul, imprimându-i constant o mișcare de pronație și abducție."},
+{n:73, r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul peronier al treilea se inseră pe:",
+ o:["Baza metatarsianului V","Tuberozitatea navicularului","Primul cuneiform","Cuboid","Falanga a treia a degetului V"],
+ e:"Peronierul al treilea (fascicul separat al extensorului lung al degetelor) se termină pe baza (fața dorsală) a metatarsianului V."},
+{n:74, r:"Gambă", c:"Inervație",
+ q:"Mușchiul peronier al treilea este inervat de:",
+ o:["Nervul peronier profund","Nervul peronier superficial","Nervul tibial","Nervul sural","Nervul plantar lateral"],
+ e:"Deși poartă numele de „peronier”, al treilea peronier aparține lojei anterioare și este inervat de nervul peronier profund."},
+{n:76, r:"Gambă", c:"Origine/Inserție",
+ q:"Tendonul mușchiului peronier lung se inseră pe:",
+ o:["Baza metatarsianului I și primul cuneiform","Tuberozitatea metatarsianului V","Tuberozitatea navicularului","Baza falangei distale a halucelui","Tuberozitatea calcaneului"],
+ e:"Tendonul traversează oblic planta (prin șanțul cuboidului) și se prinde pe baza metatarsianului I și pe primul cuneiform."},
+{n:77, r:"Gambă", c:"Acțiune",
+ q:"Cel mai puternic pronator al piciorului este:",
+ o:["Peronierul lung","Tibialul anterior","Tibialul posterior","Tricepsul sural","Flexorul lung al degetelor"],
+ e:"Peronierul lung este cel mai puternic pronator; este și flexor plantar și susține boltele plantare."},
+{n:81, r:"Gambă", c:"Origine/Inserție",
+ q:"Tricepsul sural se inseră, prin tendonul lui Ahile, pe:",
+ o:["Tuberozitatea calcaneului","Sustentaculum tali","Tuberozitatea navicularului","Baza metatarsianului V","Fața dorsală a calcaneului"],
+ e:"Gastrocnemianul și solearul se continuă cu tendonul calcanean (Ahile), care se prinde pe tuberozitatea calcaneului."},
+{n:83, r:"Gambă", c:"Acțiune",
+ q:"Tricepsul sural este:",
+ o:["Flexor plantar și supinator-adductor, realizând circa 4/5 din forța flexiei plantare","Flexor dorsal și pronator","Flexor plantar și pronator-abductor","Exclusiv flexor al gambei","Extensor al gambei"],
+ e:"Tricepsul sural este principalul flexor plantar (≈ 4/5 din forța totală) și imprimă piciorului supinație cu adducție."},
+{n:85, r:"Gambă", c:"Inervație",
+ q:"Tricepsul sural este inervat de:",
+ o:["Nervul tibial","Nervul peronier comun","Nervul peronier superficial","Nervul sural","Nervul plantar medial"],
+ e:"Toți mușchii lojei posterioare a gambei sunt inervați de nervul tibial."},
+{n:86, r:"Gambă", c:"Acțiune",
+ q:"Mușchiul plantar (originea pe condilul lateral al femurului) are rolul de:",
+ o:["Tensor al capsulei articulației genunchiului","Cel mai puternic flexor plantar","Pronator al piciorului","Extensor al gambei","Rotator extern al gambei"],
+ e:"Plantarul este un mușchi rudimentar, cu tendon foarte lung; acționează mai ales ca tensor al capsulei genunchiului."},
+{n:87, r:"Gambă", c:"Acțiune",
+ q:"Mușchiul popliteu (condilul lateral al femurului → fața posterioară a tibiei, deasupra liniei solearului) este:",
+ o:["Rotator intern al gambei flectate","Rotator extern al gambei flectate","Extensor al gambei","Flexor plantar al piciorului","Tensor al fasciei crurale"],
+ e:"Popliteul flectează gamba și o rotește intern (inervat de nervul tibial)."},
+{n:88, r:"Gambă", c:"Origine/Inserție",
+ q:"Mușchiul flexor lung al degetelor se inseră pe:",
+ o:["Baza falangei a treia (distale) a degetelor II–V","Baza falangei a doua a degetelor II–V","Baza falangei întâi a degetelor II–V","Falanga distală a halucelui","Baza metatarsienelor II–V"],
+ e:"Flexorul lung al degetelor (origine: fața posterioară a tibiei, treimea mijlocie, sub linia solearului) perforează tendoanele flexorului scurt și se prinde pe falangele distale II–V."},
+{n:90, r:"Gambă", c:"Origine/Inserție",
+ q:"Tendonul flexorului lung al halucelui trece în plantă:",
+ o:["Pe sub sustentaculum tali","Prin șanțul cuboidului","Pe sub maleola laterală","Pe fața dorsală a navicularului","Pe sub retinaculul extensorilor"],
+ e:"Tendonul flexorului lung al halucelui alunecă în șanțul de pe fața posterioară a talusului și apoi pe sub sustentaculum tali."},
+{n:92, r:"Picior", c:"Origine/Inserție",
+ q:"Tendoanele flexorului scurt al degetelor se inseră pe:",
+ o:["Falanga a doua a degetelor II–V, fiind perforate de tendoanele flexorului lung","Falanga a treia a degetelor II–V","Falanga întâi a degetelor I–IV","Tendoanele flexorului lung al degetelor","Bazele metatarsienelor II–V"],
+ e:"Fiecare tendon se despică (este perforat de tendonul flexorului lung) și se prinde pe marginile falangei a doua."},
+{n:95, r:"Picior", c:"Origine/Inserție",
+ q:"Mușchii lombricali ai piciorului își au originea pe:",
+ o:["Tendoanele flexorului lung al degetelor (primul doar de pe tendonul pentru degetul II)","Tendoanele flexorului scurt al degetelor","Fețele metatarsienelor","Tuberozitatea calcaneului","Aponevroza plantară"],
+ e:"Cei patru lombricali pleacă de pe fețele vecine ale tendoanelor flexorului lung al degetelor; primul pleacă numai de pe tendonul destinat degetului II. Se prind pe baza falangei întâi."},
+{n:98, r:"Picior", c:"Acțiune",
+ q:"Axul de referință pentru acțiunea de adducție/abducție a interosoșilor piciorului trece prin:",
+ o:["Degetul al II-lea","Degetul al III-lea","Haluce","Degetul al V-lea","Degetul al IV-lea"],
+ e:"La picior, axul trece prin degetul II (la mână – prin degetul III); interosoșii dorsali depărtează, iar cei plantari apropie degetele de acest ax."}
+];
+
+// ---------- logică ----------
+const LETTERS = ["A","B","C","D","E"];
+const STORE_KEY = "grile-mi-membru-inferior-greseli-v1";
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(arr, rnd) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+QUESTIONS.forEach((q, i) => { q.id = i; q.perm = shuffled([0,1,2,3,4], mulberry32((q.n - 1) * 9973 + 7919)); });
+
+let state = { answers: {} };
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || state; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
+
+let order = QUESTIONS.map(q => q.id);
+const list = document.getElementById("list");
+const fCat = document.getElementById("fCat"), fReg = document.getElementById("fReg"), fState = document.getElementById("fState");
+
+function escapeHtml(s) {
+  return s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+}
+
+function render() {
+  const cat = fCat.value, reg = fReg.value, st = fState.value;
+  list.innerHTML = "";
+  let shown = 0;
+  order.forEach((id) => {
+    const q = QUESTIONS[id];
+    const ans = state.answers[id];
+    if (cat && q.c !== cat) return;
+    if (reg && q.r !== reg) return;
+    if (st === "unanswered" && ans !== undefined) return;
+    if (st === "wrong" && !(ans !== undefined && ans !== 0)) return;
+    shown++;
+    const card = document.createElement("section");
+    card.className = "q" + (ans !== undefined ? " answered" : "");
+    const correctLetter = LETTERS[q.perm.indexOf(0)];
+    let opts = "";
+    q.perm.forEach((oi, k) => {
+      let cls = "opt";
+      if (ans !== undefined) {
+        if (oi === 0) cls += " correct";
+        else if (oi === ans) cls += " wrong";
+      }
+      opts += `<button type="button" class="${cls}" data-o="${oi}" ${ans !== undefined ? "disabled" : ""}>` +
+              `<span class="l">${LETTERS[k]}.</span><span>${escapeHtml(q.o[oi])}</span></button>`;
+    });
+    const verdict = ans === undefined ? "" :
+      (ans === 0 ? `<span class="verdict ok">Corect!</span> ` :
+                   `<span class="verdict bad">Greșit.</span> Răspuns corect: <b>${correctLetter}</b>. `);
+    card.innerHTML =
+      `<div class="q-head"><span class="num">${q.n}.</span>` +
+      `<span class="chip">${q.r}</span><span class="chip">${q.c}</span></div>` +
+      `<p class="q-text">${escapeHtml(q.q)}</p>` +
+      `<div class="opts">${opts}</div>` +
+      `<div class="expl">${verdict}${escapeHtml(q.e)}</div>`;
+    card.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+      if (state.answers[id] !== undefined) return;
+      state.answers[id] = Number(btn.dataset.o);
+      save();
+      render();
+    }));
+    list.appendChild(card);
+  });
+  if (!shown) list.innerHTML = `<p class="empty">Nicio întrebare pentru filtrele selectate.</p>`;
+  updateStats();
+}
+
+function updateStats() {
+  const vals = Object.values(state.answers);
+  const ok = vals.filter(v => v === 0).length, bad = vals.length - ok;
+  document.getElementById("sAnswered").textContent = `${vals.length}/${QUESTIONS.length} rezolvate`;
+  document.getElementById("sOk").textContent = `✔ ${ok}`;
+  document.getElementById("sBad").textContent = `✘ ${bad}`;
+  document.getElementById("sPct").textContent = vals.length ? `Scor: ${Math.round(ok / vals.length * 100)}%` : "Scor: –";
+  document.getElementById("prog").style.width = (vals.length / QUESTIONS.length * 100) + "%";
+}
+
+[fCat, fReg, fState].forEach(el => el.addEventListener("change", render));
+document.getElementById("bShuffle").addEventListener("click", () => {
+  order = shuffled(order, Math.random); render(); window.scrollTo({ top: 0 });
+});
+document.getElementById("bOrder").addEventListener("click", () => {
+  order = QUESTIONS.map(q => q.id); render(); window.scrollTo({ top: 0 });
+});
+document.getElementById("bReset").addEventListener("click", () => {
+  if (!confirm("Ștergi toate răspunsurile?")) return;
+  state = { answers: {} }; save(); render(); window.scrollTo({ top: 0 });
+});
+
+render();
+</script>
+</body>
+</html>
